@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import siteConfig from '../data/site-config';
+
+const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+    <h1>About</h1>
+</Layout>

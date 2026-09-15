@@ -2,6 +2,8 @@
 import { Font } from 'astro:assets';
 import { SEO } from 'astro-seo';
 import siteConfig from '../data/site-config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/typography.css';
 
 interface Props {
@@ -34,6 +36,10 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
         />
     </head>
     <body>
-        <slot />
+        <Header />
+        <main>
+            <slot />
+        </main>
+        <Footer />
     </body>
 </html>
