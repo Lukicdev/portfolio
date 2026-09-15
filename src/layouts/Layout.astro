@@ -1,7 +1,8 @@
 ---
+import { Font } from 'astro:assets';
 import { SEO } from 'astro-seo';
 import siteConfig from '../data/site-config';
-import '../styles/fonts.css';
+import '../styles/typography.css';
 
 interface Props {
     title?: string;
@@ -19,6 +20,7 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
         <meta name="generator" content={Astro.generator} />
+        <Font cssVariable="--font-jersey-15" preload />
         <SEO
             title={title}
             description={description}
@@ -35,19 +37,3 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
         <slot />
     </body>
 </html>
-
-<style is:global>
-    body {
-        font-family: 'Jersey 15', system-ui, sans-serif;
-        font-weight: 400;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-weight: 400;
-    }
-</style>
