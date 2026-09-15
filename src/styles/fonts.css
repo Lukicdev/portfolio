@@ -1,0 +1,19 @@
+@font-face {
+    font-family: 'Pixelify Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src:
+        url('/fonts/pixelify-sans/PixelifySans-Regular.woff2') format('woff2'),
+        url('/fonts/pixelify-sans/PixelifySans-Regular.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Pixelify Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src:
+        url('/fonts/pixelify-sans/PixelifySans-Bold.woff2') format('woff2'),
+        url('/fonts/pixelify-sans/PixelifySans-Bold.woff') format('woff');
+}
