@@ -5,12 +5,12 @@ type SiteConfig = {
     image: string;
     socials: { text: string; url: string; icon: string }[];
     navItems: { text: string; url: string }[];
-}
+};
 
 const siteConfig: SiteConfig = {
     title: 'Bojan Lukic - Software Developer',
     description: 'Bojan Lukic is a software developer with a passion for building web applications.',
-    url: 'https://bojanlukic.com',
+    url: 'https://blukic.com',
     image: '/images/logo.png',
     socials: [
         {
