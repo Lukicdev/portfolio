@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# panda css
+styled-system/
+
 # generated types
 .astro/
 
@@ -23,3 +26,6 @@ pnpm-debug.log*
 # editor settings folder
 .idea/
 .vscode/
+## Panda
+styled-system
+styled-system-studio
