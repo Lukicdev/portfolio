@@ -1,0 +1,113 @@
+:root {
+    /* Primitives */
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-cream: #fbf5ef;
+    --color-sand: #f2d3ab;
+    --color-rose: #c69fa5;
+    --color-violet: #8b6d9c;
+    --color-indigo: #494d7e;
+    --color-midnight: #272744;
+
+    /* Semantic: surfaces & text (light theme) */
+    --color-bg: var(--color-cream);
+    --color-surface: var(--color-sand);
+    --color-text: var(--color-midnight);
+    --color-text-muted: var(--color-indigo);
+    --color-border: var(--color-rose);
+
+    /* Semantic: brand & interaction */
+    --color-primary: var(--color-indigo);
+    --color-primary-hover: var(--color-midnight);
+    --color-accent: var(--color-violet);
+    --color-accent-soft: var(--color-rose);
+    --color-on-primary: var(--color-cream);
+}
+
+/* Dark theme: flip the ends of the scale */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --color-bg: var(--color-midnight);
+        --color-surface: var(--color-indigo);
+        --color-text: var(--color-cream);
+        --color-text-muted: var(--color-sand);
+        --color-border: var(--color-violet);
+        --color-primary: var(--color-sand);
+        --color-primary-hover: var(--color-cream);
+        --color-accent: var(--color-rose);
+        --color-accent-soft: var(--color-violet);
+        --color-on-primary: var(--color-midnight);
+    }
+}
+
+:root[data-theme='dark'] {
+    --color-bg: var(--color-midnight);
+    --color-surface: var(--color-indigo);
+    --color-text: var(--color-cream);
+    --color-text-muted: var(--color-sand);
+    --color-border: var(--color-violet);
+    --color-primary: var(--color-sand);
+    --color-primary-hover: var(--color-cream);
+    --color-accent: var(--color-rose);
+    --color-accent-soft: var(--color-violet);
+    --color-on-primary: var(--color-midnight);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-jersey-20), system-ui, sans-serif;
+    font-weight: 400;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: inherit;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: 5rem;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}

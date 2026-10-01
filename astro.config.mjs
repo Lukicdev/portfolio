@@ -24,7 +24,7 @@ export default defineConfig({
     {
       provider: fontProviders.local(),
       name: 'Jersey 15',
-      cssVariable: '--font-jersey-15',
+      cssVariable: '--font-jersey-20',
       display: 'swap',
       options: {
         variants: [
@@ -32,8 +32,8 @@ export default defineConfig({
             weight: 400,
             style: 'normal',
             src: [
-              './src/assets/fonts/jersey-15-full-400-normal.woff2',
-              './src/assets/fonts/jersey-15-full-400-normal.woff',
+              './src/assets/fonts/Jersey20-Regular.woff2',
+              './src/assets/fonts/Jersey20-Regular.woff',
             ],
           },
         ],
