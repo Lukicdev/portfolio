@@ -22,9 +22,11 @@ const siteConfig: SiteConfig = {
         { text: 'Email', url: 'mailto:bojanlukic@gmail.com', icon: 'email' }
     ],
     navItems: [
+        { text: 'Home', url: '/' },
         { text: 'About', url: '/about' },
         { text: 'Projects', url: '/projects' },
-        { text: 'Contact', url: '/contact' }
+        { text: 'Contact', url: '/contact' },
+        { text: 'Blog', url: '/blog' }
     ]
 };
 

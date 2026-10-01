@@ -1,5 +1,46 @@
 ---
-
+import siteConfig from '../data/site-config';
+import Logo from './Logo.astro';
 ---
 
-<header></header>
+<header>
+    <div class="header-logo">
+        <a href="/" aria-label="Home">
+            <Logo width="100px" height="100%" />
+        </a>
+    </div>
+    <button type="button" aria-label="Toggle menu" class="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<style is:global>
+    header {
+        position: fixed;
+        top: 2rem;
+        left: 2rem;
+        background-color: red;
+        padding: 1rem;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        gap: 5rem;
+        align-items: center;
+    }
+
+    .burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        height: 1rem;
+    }
+
+    .burger span {
+        width: 1.5rem;
+        height: 2px;
+        background-color: white;
+    }
+</style>

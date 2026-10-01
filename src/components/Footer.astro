@@ -1,5 +1,34 @@
 ---
-
+import Logo from './Logo.astro';
 ---
 
-<footer></footer>
+<footer>
+    <div class="footer-navigation">
+        Footer navigation
+    </div>
+    <div class="footer-logo">
+        <a href="/" aria-label="Home">
+            <Logo width="100%" height="100%" />
+        </a>
+    </div>
+</footer>
+
+<style is:global>
+    footer {
+        display: flex;
+        justify-content: space-between;
+        height: 100vh;
+        padding: 1rem;
+        flex-direction: column;
+    }
+
+    .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        a {
+            width: 100%;
+        }
+    }
+</style>

@@ -1,0 +1,52 @@
+---
+import LogoMark from '../assets/svg/bojan-lukic.svg';
+
+interface Props {
+    width?: string;
+    height?: string;
+}
+
+const { width, height } = Astro.props;
+---
+
+<LogoMark class="logo" width={width} height={height} />
+
+<script>
+    for (const character of document.querySelectorAll('.logo path[data-character]')) {
+        character.addEventListener('pointerenter', () => {
+            character.classList.remove('is-nudging');
+            void character.getBoundingClientRect();
+            character.classList.add('is-nudging');
+        });
+
+        character.addEventListener('animationend', () => {
+            character.classList.remove('is-nudging');
+        });
+    }
+</script>
+
+<style is:global>
+    .logo {
+        height: fit-content;
+    }
+
+    .logo path[data-character] {
+        cursor: pointer;
+    }
+
+    .logo path[data-character].is-nudging {
+        animation: letter-transform 0.2s linear;
+    }
+
+    @keyframes letter-transform {
+        0% {
+            transform: translate(0, 0);
+        }
+        50% {
+            transform: translate(-7px, 7px);
+        }
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+</style>
