@@ -15,6 +15,9 @@ export default defineConfig({
         "object-src 'none'",
         "img-src 'self'",
       ],
+      styleDirective: {
+        resources: [{ resource: "'unsafe-inline'", kind: "attribute" }],
+      },
     },
   },
   fonts: [

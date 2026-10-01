@@ -1,28 +1,27 @@
 ---
-import { css } from '../../styled-system/css';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import siteConfig from '../data/site-config';
 
 const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
-
-const scrollSection = css({
-    minH: '200vh',
-    padding: '4rem 2rem',
-});
-
-const scrollHint = css({
-    color: 'rgba(240, 235, 224, 0.5)',
-    textAlign: 'center',
-});
 ---
 
 <Layout title={title} description={description}>
     <Hero />
 
-    <section class={scrollSection}>
-        <p class={scrollHint}>
-            Scroll down past the hero to see the header hide. Scroll up to bring it back.
-        </p>
+    <section class="scroll-section">
+        <p>Scroll down past the hero to see the header hide. Scroll up to bring it back.</p>
     </section>
 </Layout>
+
+<style>
+    .scroll-section {
+        min-height: 200vh;
+        padding: 4rem 2rem;
+    }
+
+    .scroll-section p {
+        color: rgba(240, 235, 224, 0.5);
+        text-align: center;
+    }
+</style>
