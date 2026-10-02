@@ -28,10 +28,12 @@ const { width, height } = Astro.props;
 <style is:global>
     .shadow {
         fill: var(--color-on-primary);
+        transition: fill 0.3s ease-in-out;
     }
 
     .letters {
         fill: var(--color-primary);
+        transition: fill 0.3s ease-in-out;
     }
 
     .logo {
