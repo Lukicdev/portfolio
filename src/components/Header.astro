@@ -10,7 +10,7 @@ const navItems = siteConfig.navItems;
     <a href="/" aria-label="Home">
         <Logo width="160px" height="100%" />
     </a>
-    <button type="button" aria-label="Toggle menu" class="burger">
+    <button type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation" class="board burger">
         Menu
         <CloseIcon width="24" height="24" style="transform: rotate(45deg);" />
     </button>
@@ -64,5 +64,30 @@ const navItems = siteConfig.navItems;
         svg {
             transition: transform 0.3s ease-in-out;
         }
+    }
+
+    .board {
+        padding: 0.75rem 0.75rem 0.625rem;
+        background-color: var(--color-surface);
+        width: 15rem;
+        position: relative;
+        box-shadow:
+            0 -4px 0 0 var(--color-ink),
+            0 4px 0 0 var(--color-ink),
+            -4px 0 0 0 var(--color-ink),
+            4px 0 0 0 var(--color-ink),
+            inset 0 4px 0 0 var(--color-high),
+            inset 0 -6px 0 0 var(--color-low);
+    }
+
+    .burger:hover {
+        background-color: var(--color-high);
+        box-shadow:
+            0 -4px 0 0 var(--color-ink),
+            0 4px 0 0 var(--color-ink),
+            -4px 0 0 0 var(--color-ink),
+            4px 0 0 0 var(--color-ink),
+            inset 0 4px 0 0 var(--color-high),
+            inset 0 -6px 0 0 var(--color-surface);
     }
 </style>

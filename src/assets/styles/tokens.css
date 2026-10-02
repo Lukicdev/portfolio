@@ -9,19 +9,19 @@
     --color-indigo: #494d7e;
     --color-midnight: #272744;
 
-    /* Semantic: surfaces & text (light theme) */
     --color-bg: var(--color-cream);
     --color-surface: var(--color-sand);
     --color-text: var(--color-midnight);
     --color-text-muted: var(--color-indigo);
     --color-border: var(--color-rose);
-
-    /* Semantic: brand & interaction */
     --color-primary: var(--color-indigo);
     --color-primary-hover: var(--color-midnight);
     --color-accent: var(--color-violet);
     --color-accent-soft: var(--color-rose);
     --color-on-primary: var(--color-cream);
+    --color-ink: var(--color-midnight);
+    --color-high: var(--color-cream);
+    --color-low: var(--color-rose);
 }
 
 /* Dark theme: flip the ends of the scale */
@@ -37,6 +37,9 @@
         --color-accent: var(--color-rose);
         --color-accent-soft: var(--color-violet);
         --color-on-primary: var(--color-midnight);
+        --color-ink: var(--color-black);
+        --color-high: var(--color-violet);
+        --color-low: var(--color-midnight);
     }
 }
 
@@ -51,4 +54,7 @@
     --color-accent: var(--color-rose);
     --color-accent-soft: var(--color-violet);
     --color-on-primary: var(--color-midnight);
+    --color-ink: var(--color-black);
+    --color-high: var(--color-violet);
+    --color-low: var(--color-midnight);
 }
