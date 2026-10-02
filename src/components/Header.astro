@@ -2,12 +2,14 @@
 import siteConfig from '../data/site-config';
 import Logo from './Logo.astro';
 import CloseIcon from '../assets/svg/close.svg';
+
+const navItems = siteConfig.navItems;
 ---
 
 <header>
     <div class="header-logo">
         <a href="/" aria-label="Home">
-            <Logo width="100px" height="100%" />
+            <Logo width="160px" height="100%" />
         </a>
     </div>
     <button type="button" aria-label="Toggle menu" class="burger">
@@ -36,18 +38,16 @@ import CloseIcon from '../assets/svg/close.svg';
 <style is:global>
     header {
         position: fixed;
-        background-color: var(--color-surface);
-        padding: 1rem;
         z-index: 100;
-        display: flex;
         width: calc(100% - 2rem);
-        justify-content: space-between;
-        justify-self: center;
-        align-items: center;
         top: 1rem;
+        left: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
 
         @media (min-width: 768px) {
-            width: 16rem;
+            width: calc(100% - 4rem);
             left: 2rem;
             top: 2rem;
         }
