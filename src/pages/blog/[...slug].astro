@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Arrow from '../../assets/svg/arrow.svg';
+
+export async function getStaticPaths() {
+    const posts = await getCollection('blog');
+
+    return posts.map((post) => ({
+        params: { slug: post.id },
+        props: { post }
+    }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+    <article style="padding-top: 8rem; padding-bottom: 2rem;">
+        <a class="breadcrumb" href="/blog"><Arrow width="24" height="24" /> Back to Blog</a> 
+        <h1>{post.data.title}</h1>
+        <time datetime={post.data.pubDate.toISOString()}>
+            {
+                post.data.pubDate.toLocaleDateString('en-GB', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                })
+            }
+        </time>
+        <Content />
+    </article>
+</Layout>
+
+<style>
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: fit-content;
+    }
+</style>

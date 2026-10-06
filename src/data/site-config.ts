@@ -25,7 +25,6 @@ const siteConfig: SiteConfig = {
         { text: 'Home', url: '/' },
         { text: 'About', url: '/about' },
         { text: 'Projects', url: '/projects' },
-        { text: 'Contact', url: '/contact' },
         { text: 'Blog', url: '/blog' }
     ]
 };
