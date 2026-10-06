@@ -51,6 +51,56 @@ const { Content, headings } = await render(post);
     </div>
 </Layout>
 
+<script>
+    const toc = document.querySelector('.toc');
+
+    if (toc) {
+        const items = [...toc.querySelectorAll('a')].flatMap((link) => {
+            const id = decodeURIComponent(link.hash.slice(1));
+            const heading = document.getElementById(id);
+
+            return heading ? [{ link, heading }] : [];
+        });
+
+        const setCurrent = (current: HTMLAnchorElement | null) => {
+            for (const { link } of items) {
+                if (link === current) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            }
+        };
+
+        const update = () => {
+            const header = document.querySelector('header');
+            const line = header ? header.getBoundingClientRect().bottom : 0;
+            const reachedBottom =
+                document.documentElement.scrollHeight > window.innerHeight &&
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+            let current: HTMLAnchorElement | null = null;
+
+            if (reachedBottom) {
+                current = items.at(-1)?.link ?? null;
+            } else {
+                for (const { link, heading } of items) {
+                    if (heading.getBoundingClientRect().top <= line) {
+                        current = link;
+                    }
+                }
+            }
+
+            setCurrent(current);
+        };
+
+        update();
+        document.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        window.addEventListener('hashchange', update);
+    }
+</script>
+
 <style>
     .post {
         padding-top: 8rem;
@@ -82,5 +132,11 @@ const { Content, headings } = await render(post);
             top: calc(5rem + 32px);
             align-self: start;
         }
+    }
+
+    .toc a:hover,
+    .toc a[aria-current='location'] {
+        color: var(--color-accent);
+        color: var(--color-text-muted);
     }
 </style>

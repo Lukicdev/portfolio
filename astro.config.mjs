@@ -1,11 +1,18 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from '@astrojs/sitemap';
+import { externalLinks } from './src/plugins/external-links';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://blukic.com',
   integrations: [sitemap()],
+  markdown: {
+    processor: satteri({
+      hastPlugins: [externalLinks],
+    }),
+  },
   security: {
     csp: {
       directives: [
