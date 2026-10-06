@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Arrow from '../../assets/svg/arrow.svg';
+import Chevron from '../../assets/svg/chevron.svg';
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
@@ -40,7 +41,9 @@ const { Content, headings } = await render(post);
                         <ul>
                             {headings.map((heading) => (
                                 <li>
-                                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                                    <a href={`#${heading.slug}`}>
+                                        <Chevron width="24" height="24" /> {heading.text}
+                                    </a>
                                 </li>
                             ))}
                         </ul>
@@ -84,7 +87,9 @@ const { Content, headings } = await render(post);
                 current = items.at(-1)?.link ?? null;
             } else {
                 for (const { link, heading } of items) {
-                    if (heading.getBoundingClientRect().top <= line) {
+                    const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || line;
+
+                    if (heading.getBoundingClientRect().top <= margin + 1) {
                         current = link;
                     }
                 }
@@ -110,22 +115,20 @@ const { Content, headings } = await render(post);
 
     .post {
         padding-top: 8rem;
-        padding-bottom: 2rem;
-    }
+        padding-bottom: 4rem;
 
-    aside {
-        display: none;
-    }
-
-    @media (min-width: 768px) {
-        .post {
+        @media (min-width: 1080px) {
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto;
             align-items: start;
             gap: 2rem;
         }
+    }
 
-        aside {
+    aside {
+        display: none;
+
+        @media (min-width: 1080px) {
             display: block;
             position: sticky;
             top: calc(5rem + 32px);
@@ -133,8 +136,19 @@ const { Content, headings } = await render(post);
         }
     }
 
-    .toc a:hover,
-    .toc a[aria-current='location'] {
-        color: var(--color-text-muted);
+    aside a {
+        display: flex;
+        align-items: center;
+    }
+
+    aside svg {
+        transition: opacity 0.2s ease-in-out;
+        opacity: 0;
+        position: absolute;
+        left: -24px;
+    }
+
+    aside a[aria-current='location'] svg {
+        opacity: 1;
     }
 </style>
