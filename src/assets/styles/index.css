@@ -7,7 +7,9 @@
 }
 
 body {
-    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+    transition:
+        background-color 0.3s ease-in-out,
+        color 0.3s ease-in-out;
     margin: 0;
     font-family: var(--font-jersey-20), system-ui, sans-serif;
     font-weight: 400;
@@ -38,6 +40,15 @@ h6 {
 
 h1 {
     font-size: 5rem;
+}
+
+h2 {
+    margin-bottom: 1.25rem;
+}
+
+p {
+    margin-block: 1rem;
+    line-height: 1.4;
 }
 
 button {
@@ -102,4 +113,14 @@ a:hover {
 
 .external:hover .arrow {
     transform: translate(2px, -2px);
+}
+
+.hidden {
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    width: 1px;
+    padding: 0;
+    border: 0;
 }
