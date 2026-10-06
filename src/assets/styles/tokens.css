@@ -22,6 +22,9 @@
     --color-ink: var(--color-midnight);
     --color-high: var(--color-cream);
     --color-low: var(--color-rose);
+
+    /* Sizes */
+    --size-container: 75rem
 }
 
 /* Dark theme: flip the ends of the scale */

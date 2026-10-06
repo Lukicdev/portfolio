@@ -76,8 +76,7 @@ const { Content, headings } = await render(post);
             const header = document.querySelector('header');
             const line = header ? header.getBoundingClientRect().bottom : 0;
             const reachedBottom =
-                document.documentElement.scrollHeight > window.innerHeight &&
-                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+                document.documentElement.scrollHeight > window.innerHeight && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
             let current: HTMLAnchorElement | null = null;
 
@@ -102,16 +101,16 @@ const { Content, headings } = await render(post);
 </script>
 
 <style>
-    .post {
-        padding-top: 8rem;
-        padding-bottom: 2rem;
-    }
-
     .breadcrumb {
         display: flex;
         align-items: center;
         gap: 0.5rem;
         width: fit-content;
+    }
+
+    .post {
+        padding-top: 8rem;
+        padding-bottom: 2rem;
     }
 
     aside {
@@ -136,7 +135,6 @@ const { Content, headings } = await render(post);
 
     .toc a:hover,
     .toc a[aria-current='location'] {
-        color: var(--color-accent);
         color: var(--color-text-muted);
     }
 </style>
