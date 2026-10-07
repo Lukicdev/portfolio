@@ -16,6 +16,13 @@ This is section one of the post
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque aliquet nisi nec ligula convallis, vel scelerisque nunc tristique. Mauris neque nulla, euismod in nibh ut, malesuada scelerisque arcu. Nulla dolor sem, consequat at porta nec, placerat eu erat. Donec condimentum sollicitudin arcu, sit amet molestie quam pretium eget. Integer tempus magna id quam egestas luctus. Donec massa justo, laoreet eget suscipit non, accumsan eget turpis. Cras interdum ex mi, pharetra egestas tellus vulputate ac. Curabitur vitae consequat nisi. Nunc sed consectetur massa. Vestibulum dignissim dolor massa, sed vestibulum erat suscipit quis. Curabitur non justo nec mauris fermentum imperdiet. Mauris pretium nisi ac est dictum congue. Donec dignissim nisl nunc. Proin aliquam ultrices tristique. [Duck Duck Go](https://duckduckgo.com)
 
+```ts
+var fun = function lang(l) {
+  dateformat.i18n = require('./lang/' + l);
+  return true;
+};
+```
+
 ## Example heading Example heading two
 
 This is section two of the post
