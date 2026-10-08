@@ -51,7 +51,7 @@ button {
 .container {
     max-width: var(--size-container);
     margin: 0 auto;
-    padding: 0 var(--spacing-md);
+    padding: 0 var(--spacing-100);
     width: 100%;
 }
 

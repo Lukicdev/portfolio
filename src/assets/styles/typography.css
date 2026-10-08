@@ -34,7 +34,7 @@ h2 {
 }
 
 p {
-    margin-block: var(--spacing-md);
+    margin-block: var(--spacing-100);
     line-height: 1.4;
     letter-spacing: 0.02em;
 }
@@ -47,7 +47,7 @@ a {
 a[target="_blank"] {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-050);
 }
 
 a[target="_blank"] .arrow {

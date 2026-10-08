@@ -27,11 +27,11 @@
     --size-container: 75rem;
 
     --spacing: 0.25rem;
-    --spacing-xs: calc(var(--spacing) * 1);
-    --spacing-sm: calc(var(--spacing) * 2);
-    --spacing-md: calc(var(--spacing) * 4);
-    --spacing-lg: calc(var(--spacing) * 8);
-    --spacing-xl: calc(var(--spacing) * 16);
+    --spacing-025: calc(var(--spacing) * 1);
+    --spacing-050: calc(var(--spacing) * 2);
+    --spacing-100: calc(var(--spacing) * 4);
+    --spacing-200: calc(var(--spacing) * 8);
+    --spacing-400: calc(var(--spacing) * 16);
 
     /* Font Sizes */
     --font-size-md: 1rem;
