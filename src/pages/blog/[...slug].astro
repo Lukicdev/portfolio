@@ -97,13 +97,11 @@ const { Content, headings } = await render(post);
 
 <style>
     .post {
-        padding-top: var(--spacing-400);
-        padding-bottom: var(--spacing-200);
+        padding: var(--spacing-400) 0;
 
         @media (min-width: 1080px) {
             display: grid;
-            padding-top: 8rem;
-            padding-bottom: var(--spacing-400);
+            padding: var(--spacing-800) 0;
             grid-template-columns: minmax(0, 1fr) auto;
             align-items: start;
             gap: var(--spacing-200);
@@ -116,7 +114,7 @@ const { Content, headings } = await render(post);
         @media (min-width: 1080px) {
             display: block;
             position: sticky;
-            top: calc(5rem + 2rem);
+            top: calc(var(--spacing-600) + var(--spacing-200));
             align-self: start;
         }
     }

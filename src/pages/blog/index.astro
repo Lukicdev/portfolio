@@ -41,5 +41,9 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valu
 <style>
     .blog-list {
         padding: var(--spacing-400) 0;
+
+        @media (min-width: 1080px) {
+            padding: var(--spacing-800) 0;
+        }
     }
 </style>
