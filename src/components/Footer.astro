@@ -33,8 +33,9 @@ const navItems = siteConfig.navItems;
         display: flex;
         justify-content: space-between;
         height: 100vh;
-        padding-top: 4rem;
-        padding-bottom: 1rem;
+        min-height: fit-content;
+        padding-top: 6rem;
+        padding-bottom: var(--spacing-md);
         flex-direction: column;
         background-color: var(--color-surface);
         position: relative;
@@ -44,10 +45,10 @@ const navItems = siteConfig.navItems;
         display: flex;
         justify-content: center;
         align-items: center;
-        padding: 0 1rem;
+        padding: 0 var(--spacing-md);
 
         @media (min-width: 768px) {
-            padding: 0 2rem;
+            padding: 0 var(--spacing-lg);
         }
     }
 

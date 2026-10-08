@@ -1,33 +1,45 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 ---
 
 <Layout
     title="Blog | Bojan Lukic"
-    description="Writing by Bojan Lukic on all things software and game development: lessons collected over a decade of wandering the web."
+    description="Notes, essays, and reading reflections on topics I find interesting — mostly technology, programming, gaming, finances, and some personal stuff."
 >
-    <h1 style="padding-top: 8rem; padding-bottom: 1rem;">The Archive</h1>
-    <p style="padding-bottom: 2rem;">Knowledge accumulated during a decade of wandering the web.</p>
-    <ul>
-        {
-            posts.map((post) => (
-                <li>
-                    <article>
-                        <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                        <time datetime={post.data.published.toISOString()}>
-                            {post.data.published.toLocaleDateString('en-GB', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric'
-                            })}
-                        </time>
-                        <p>{post.data.description}</p>
-                    </article>
-                </li>
-            ))
-        }
-    </ul>
+    <Hero
+        title="The Archive"
+        description="Notes, essays, and reading reflections on topics I find interesting — mostly technology, programming, gaming, finances, and some personal stuff."
+        isBlog={false}
+    />
+    <div class="container">
+        <ul class="blog-list">
+            {
+                posts.map((post) => (
+                    <li>
+                        <article>
+                            <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                            <time datetime={post.data.published.toISOString()}>
+                                {post.data.published.toLocaleDateString('en-GB', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                })}
+                            </time>
+                            <p>{post.data.description}</p>
+                        </article>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
 </Layout>
+
+<style>
+    .blog-list {
+        padding: var(--spacing-xl) 0;
+    }
+</style>

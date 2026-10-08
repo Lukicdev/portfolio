@@ -37,17 +37,17 @@ const navItems = siteConfig.navItems;
     header {
         position: fixed;
         z-index: 100;
-        width: calc(100% - 2rem);
-        top: 1rem;
-        left: 1rem;
+        width: calc(100% - var(--spacing-lg));
+        top: var(--spacing-md);
+        left: var(--spacing-md);
         display: flex;
         justify-content: space-between;
         align-items: center;
 
         @media (min-width: 768px) {
-            width: calc(100% - 4rem);
-            left: 2rem;
-            top: 2rem;
+            width: calc(100% - var(--spacing-xl));
+            left: var(--spacing-lg);
+            top: var(--spacing-lg);
         }
     }
 
@@ -55,9 +55,9 @@ const navItems = siteConfig.navItems;
         display: flex;
         justify-content: space-between;
         cursor: pointer;
-        gap: 0.25rem;
+        gap: var(--spacing-xs);
         flex-direction: row;
-        font-size: 1.25rem;
+        font-size: var(--font-size-lg);
         align-items: center;
         transition: color 0.3s ease-in-out;
 

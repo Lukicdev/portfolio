@@ -1,7 +1,7 @@
 body {
     font-family: var(--font-jersey-20), system-ui, sans-serif;
     font-weight: 400;
-    font-size: 1.25rem;
+    font-size: var(--font-size-lg);
     color: var(--color-text);
 }
 
@@ -26,15 +26,15 @@ h6 {
 }
 
 h1 {
-    font-size: 5rem;
+    font-size: var(--font-size-10xl);
 }
 
 h2 {
-    margin-bottom: 1.25rem;
+    font-size: var(--font-size-2xl);
 }
 
 p {
-    margin-block: 1rem;
+    margin-block: var(--spacing-md);
     line-height: 1.4;
     letter-spacing: 0.02em;
 }
@@ -47,7 +47,7 @@ a {
 a[target="_blank"] {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--spacing-sm);
 }
 
 a[target="_blank"] .arrow {

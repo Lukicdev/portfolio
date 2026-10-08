@@ -51,7 +51,7 @@ button {
 .container {
     max-width: var(--size-container);
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 var(--spacing-md);
     width: 100%;
 }
 
@@ -73,7 +73,7 @@ button {
 }
 
 .astro-code code {
-    font-size: 1rem;
+    font-size: var(--font-size-md);
 }
 
 @media (prefers-reduced-motion: no-preference) {

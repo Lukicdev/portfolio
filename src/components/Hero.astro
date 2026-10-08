@@ -3,12 +3,14 @@ import Arrow from '../assets/svg/arrow.svg';
 import PixelBackground from '../assets/svg/pixel-background.svg';
 
 interface Props {
-    title?: string;
+    title: string;
+    description?: string;
+    isBlog: boolean;
     published?: Date;
     updated?: Date;
 }
 
-const { title, published, updated } = Astro.props;
+const { title, description, isBlog, published, updated } = Astro.props;
 
 const formatDate = (date: Date) => {
     const day = date.getUTCDate();
@@ -22,29 +24,36 @@ const formatDate = (date: Date) => {
 
 <section class="hero">
     <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/blog"><Arrow width="24" height="24" /> Back to Blog</a>
-        </nav>
+        {
+            isBlog && (
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="/blog">
+                        <Arrow width="24" height="24" /> Back to Blog
+                    </a>
+                </nav>
+            )
+        }
 
-        <h1 style="margin-bottom: 2rem;">{title}</h1>
-        <div class="date">
-            {
-                published && (
-                    <span>
-                        <span style="font-style: italic; color: var(--color-text-muted);">Published on </span>
-                        <time datetime={published.toISOString()}>{formatDate(published)}</time>
-                    </span>
-                )
-            }
-            {
-                updated && (
-                    <span>
-                        <span style="font-style: italic; color: var(--color-text-muted);"> Last updated on </span>
-                        <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-                    </span>
-                )
-            }
-        </div>
+        <h1 style="margin-bottom: var(--spacing-lg);">{title}</h1>
+        {description && <p style="max-width: 80ch;">{description}</p>}
+        {
+            isBlog && (
+                <div class="date">
+                    {published && (
+                        <span>
+                            <span style="font-style: italic; color: var(--color-text-muted);">Published on </span>
+                            <time datetime={published.toISOString()}>{formatDate(published)}</time>
+                        </span>
+                    )}
+                    {updated && (
+                        <span>
+                            <span style="font-style: italic; color: var(--color-text-muted);"> Last updated on </span>
+                            <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+                        </span>
+                    )}
+                </div>
+            )
+        }
     </div>
     <PixelBackground width="100%" />
 </section>
@@ -66,16 +75,16 @@ const formatDate = (date: Date) => {
     .breadcrumb a {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: var(--spacing-sm);
         width: fit-content;
     }
 
     .date {
-        font-size: 1.125rem;
+        font-size: var(--font-size-lg);
         letter-spacing: 0.02em;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: var(--spacing-sm);
 
         @media (min-width: 768px) {
             flex-direction: row;
