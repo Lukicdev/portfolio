@@ -47,6 +47,9 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
                     image: '/favicon.svg'
                 }
             }}
+            extend={{
+                meta: [{ name: 'author', content: siteConfig.author }]
+            }}
         />
     </head>
     <body>

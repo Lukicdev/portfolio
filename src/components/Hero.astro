@@ -1,58 +1,84 @@
+---
+import Arrow from '../assets/svg/arrow.svg';
+import PixelBackground from '../assets/svg/pixel-background.svg';
+
+interface Props {
+    title?: string;
+    published?: Date;
+    updated?: Date;
+}
+
+const { title, published, updated } = Astro.props;
+
+const formatDate = (date: Date) => {
+    const day = date.getUTCDate();
+    const teen = day % 100;
+    const suffix = teen >= 11 && teen <= 13 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th';
+    const month = date.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+
+    return `${month} ${day}${suffix}, ${date.getUTCFullYear()}.`;
+};
+---
+
 <section class="hero">
-    <h1>Bojan Lukic</h1>
-    <p>Software Developer</p>
-    <button type="button" data-theme-toggle>Toggle theme</button>
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/blog"><Arrow width="24" height="24" /> Back to Blog</a>
+        </nav>
+
+        <h1 style="margin-bottom: 2rem;">{title}</h1>
+        <div class="date">
+            {
+                published && (
+                    <span>
+                        <span style="font-style: italic; color: var(--color-text-muted);">Published on </span>
+                        <time datetime={published.toISOString()}>{formatDate(published)}</time>
+                    </span>
+                )
+            }
+            {
+                updated && (
+                    <span>
+                        <span style="font-style: italic; color: var(--color-text-muted);"> Last updated on </span>
+                        <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+                    </span>
+                )
+            }
+        </div>
+    </div>
+    <PixelBackground width="100%" />
 </section>
 
 <style>
     .hero {
+        background-color: var(--color-surface);
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+        position: relative;
+    }
+
+    .pixel-background {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .breadcrumb a {
         display: flex;
         align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 2rem;
-        text-align: center;
+        gap: 0.5rem;
+        width: fit-content;
+    }
+
+    .date {
+        font-size: 1.125rem;
+        letter-spacing: 0.02em;
         display: flex;
         flex-direction: column;
-    }
+        gap: 0.5rem;
 
-    .hero h1 {
-        margin: 0;
-        letter-spacing: 0.04em;
-    }
-
-    .hero p {
-        margin: 0.75rem 0 0;
-        font-size: 1.25rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        @media (min-width: 768px) {
+            flex-direction: row;
+        }
     }
 </style>
-
-<script>
-    const root = document.documentElement;
-    const toggle = document.querySelector('[data-theme-toggle]');
-
-    function currentTheme(): 'light' | 'dark' {
-        const explicit = root.dataset.theme;
-        if (explicit === 'light' || explicit === 'dark') return explicit;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    function syncToggle(theme: 'light' | 'dark') {
-        toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
-        if (toggle) toggle.textContent = theme === 'dark' ? 'Switch to light' : 'Switch to dark';
-    }
-
-    function applyTheme(theme: 'light' | 'dark') {
-        root.dataset.theme = theme;
-        localStorage.setItem('theme', theme);
-        syncToggle(theme);
-    }
-
-    syncToggle(currentTheme());
-
-    toggle?.addEventListener('click', () => {
-        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
-    });
-</script>

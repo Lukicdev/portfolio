@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Arrow from '../../assets/svg/arrow.svg';
 import Chevron from '../../assets/svg/chevron.svg';
+import Hero from '../../components/Hero.astro';
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
@@ -18,19 +18,9 @@ const { Content, headings } = await render(post);
 ---
 
 <Layout title={post.data.title + ' | Bojan Lukic'} description={post.data.description}>
+    <Hero title={post.data.title} published={post.data.published} updated={post.data.updated} />
     <div class="post container">
         <article>
-            <a class="breadcrumb" href="/blog"><Arrow width="24" height="24" /> Back to Blog</a>
-            <h1>{post.data.title}</h1>
-            <time datetime={post.data.pubDate.toISOString()}>
-                {
-                    post.data.pubDate.toLocaleDateString('en-GB', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                    })
-                }
-            </time>
             <Content />
         </article>
         <aside>
@@ -106,19 +96,14 @@ const { Content, headings } = await render(post);
 </script>
 
 <style>
-    .breadcrumb {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        width: fit-content;
-    }
-
     .post {
-        padding-top: 8rem;
-        padding-bottom: 4rem;
+        padding-top: 4rem;
+        padding-bottom: 2rem;
 
         @media (min-width: 1080px) {
             display: grid;
+            padding-top: 8rem;
+            padding-bottom: 4rem;
             grid-template-columns: minmax(0, 1fr) auto;
             align-items: start;
             gap: 2rem;

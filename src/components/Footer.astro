@@ -1,14 +1,31 @@
 ---
 import Logo from './Logo.astro';
+import PixelBackground from '../assets/svg/pixel-background.svg';
+import siteConfig from '../data/site-config';
+
+const navItems = siteConfig.navItems;
 ---
 
 <footer>
-    <div class="footer-navigation">Footer navigation</div>
+    <div class="container">
+        <nav class="footer-navigation" aria-label="Footer navigation">
+            <ul>
+                {
+                    navItems.map((item: { text: string; url: string }) => (
+                        <li>
+                            <a href={item.url}>{item.text}</a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+    </div>
     <div class="footer-logo">
         <a href="/" aria-label="Home">
             <Logo width="100%" height="100%" />
         </a>
     </div>
+    <PixelBackground width="100%" />
 </footer>
 
 <style is:global>
@@ -16,18 +33,36 @@ import Logo from './Logo.astro';
         display: flex;
         justify-content: space-between;
         height: 100vh;
-        padding: 1rem;
+        padding-top: 4rem;
+        padding-bottom: 1rem;
         flex-direction: column;
         background-color: var(--color-surface);
+        position: relative;
     }
 
     .footer-logo {
         display: flex;
         justify-content: center;
         align-items: center;
+        padding: 0 1rem;
 
-        a {
-            width: 100%;
+        @media (min-width: 768px) {
+            padding: 0 2rem;
         }
+    }
+
+    .footer-logo a {
+        width: 100%;
+    }
+
+    .pixel-background path {
+        fill: var(--color-bg);
+    }
+
+    footer .pixel-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: rotate(180deg);
     }
 </style>

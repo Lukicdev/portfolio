@@ -1,5 +1,6 @@
 type SiteConfig = {
     title: string;
+    author: string;
     description: string;
     url: string;
     image: string;
@@ -9,6 +10,7 @@ type SiteConfig = {
 
 const siteConfig: SiteConfig = {
     title: 'Bojan Lukic - Software Developer',
+    author: 'Bojan Lukic',
     description: 'Bojan Lukic is a software developer with a passion for building web applications.',
     url: 'https://blukic.com',
     image: '/images/logo.png',

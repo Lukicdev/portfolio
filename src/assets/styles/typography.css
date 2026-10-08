@@ -36,6 +36,7 @@ h2 {
 p {
     margin-block: 1rem;
     line-height: 1.4;
+    letter-spacing: 0.02em;
 }
 
 a {

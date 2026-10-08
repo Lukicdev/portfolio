@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import PrimaryHero from '../components/PrimaryHero.astro';
 import siteConfig from '../data/site-config';
 
 const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
 ---
 
 <Layout title={title} description={description}>
-    <Hero />
+    <PrimaryHero />
 
     <section class="scroll-section">
         <p>Keep scrolling to see more.</p>

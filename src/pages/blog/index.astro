@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 ---
 
 <Layout
@@ -17,8 +17,8 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
                 <li>
                     <article>
                         <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                        <time datetime={post.data.pubDate.toISOString()}>
-                            {post.data.pubDate.toLocaleDateString('en-GB', {
+                        <time datetime={post.data.published.toISOString()}>
+                            {post.data.published.toLocaleDateString('en-GB', {
                                 year: 'numeric',
                                 month: 'long',
                                 day: 'numeric'
