@@ -18,29 +18,31 @@ const { Content, headings } = await render(post);
 ---
 
 <Layout title={post.data.title + ' | Bojan Lukic'} description={post.data.description}>
-    <Hero title={post.data.title} isBlog={true} published={post.data.published} updated={post.data.updated} />
-    <div class="post container">
-        <article>
-            <Content />
-        </article>
-        <aside>
-            <h2>Table of contents</h2>
-            {
-                headings.length > 0 && (
-                    <nav class="toc" aria-label="Table of contents">
-                        <ul>
-                            {headings.map((heading) => (
-                                <li>
-                                    <a href={`#${heading.slug}`}>
-                                        <Chevron width="24" height="24" /> {heading.text}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                )
-            }
-        </aside>
+    <Hero title={post.data.title} description={post.data.description} isBlog={true} published={post.data.published} updated={post.data.updated} />
+    <div class="post">
+        <div class="container">
+            <article>
+                <Content />
+            </article>
+            <aside>
+                <h2>Table of contents</h2>
+                {
+                    headings.length > 0 && (
+                        <nav class="toc" aria-label="Table of contents">
+                            <ul>
+                                {headings.map((heading) => (
+                                    <li>
+                                        <a href={`#${heading.slug}`}>
+                                            <Chevron width="24" height="24" /> {heading.text}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )
+                }
+            </aside>
+        </div>
     </div>
 </Layout>
 
@@ -147,5 +149,9 @@ const { Content, headings } = await render(post);
 
     aside a[aria-current='location'] svg {
         opacity: 1;
+    }
+
+    aside h2 {
+        margin-bottom: var(--spacing-050);
     }
 </style>

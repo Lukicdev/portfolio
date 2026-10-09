@@ -34,8 +34,8 @@ const formatDate = (date: Date) => {
             )
         }
 
-        <h1 style="margin-bottom: var(--spacing-200);">{title}</h1>
-        {description && <p style="max-width: 80ch;">{description}</p>}
+        <h1>{title}</h1>
+        {description && <h2 style="max-width: 80ch;">{description}</h2>}
         {
             isBlog && (
                 <div class="date">
@@ -85,9 +85,18 @@ const formatDate = (date: Date) => {
         display: flex;
         flex-direction: column;
         gap: var(--spacing-050);
+        font-size: var(--font-size-md);
 
-        @media (min-width: 768px) {
+        @media (min-width: 1080px) {
             flex-direction: row;
         }
+    }
+
+    h1 {
+        margin-bottom: var(--spacing-050);
+    }
+
+    h2 {
+        margin-bottom: var(--spacing-200);
     }
 </style>

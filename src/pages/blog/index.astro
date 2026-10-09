@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/Hero.astro';
+import BlogCard from '../../components/BlogCard.astro';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 ---
@@ -15,27 +16,15 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valu
         description="Notes and reading reflections on topics I find interesting — mostly technology, programming, gaming, finances, and some personal stuff."
         isBlog={false}
     />
-    <div class="container">
-        <ul class="blog-list">
-            {
-                posts.map((post) => (
-                    <li>
-                        <article>
-                            <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                            <time datetime={post.data.published.toISOString()}>
-                                {post.data.published.toLocaleDateString('en-GB', {
-                                    year: 'numeric',
-                                    month: 'long',
-                                    day: 'numeric'
-                                })}
-                            </time>
-                            <p>{post.data.description}</p>
-                        </article>
-                    </li>
-                ))
-            }
-        </ul>
-    </div>
+    <section class="blog-list">
+        <div class="container">
+            <div class="table-header">
+                <span>Date</span>
+                <span>Title</span>
+            </div>
+            {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+        </div>
+    </section>
 </Layout>
 
 <style>
@@ -45,5 +34,26 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valu
         @media (min-width: 1080px) {
             padding: var(--spacing-800) 0;
         }
+    }
+
+    .table-header {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: var(--spacing-100);
+        padding: var(--spacing-050) 0;
+        color: var(--color-text-muted);
+        font-style: italic;
+
+        @media (min-width: 1080px) {
+            gap: var(--spacing-200);
+        }
+    }
+
+    .table-header > span:first-child {
+        grid-column: span 2;
+    }
+
+    .table-header > span:last-child {
+        grid-column: span 7;
     }
 </style>

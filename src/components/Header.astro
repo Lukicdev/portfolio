@@ -34,9 +34,7 @@ const navItems = siteConfig.navItems;
             }
         });
     }
-</script>
 
-<script>
     function initThemeToggle() {
         const root = document.documentElement;
         const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -86,7 +84,7 @@ const navItems = siteConfig.navItems;
         justify-content: space-between;
         align-items: center;
 
-        @media (min-width: 768px) {
+        @media (min-width: 1080px) {
             width: calc(100% - var(--spacing-400));
             left: var(--spacing-200);
             top: var(--spacing-200);
