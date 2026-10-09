@@ -1,13 +1,13 @@
 :root {
     /* Primitives */
-    --color-black: #000000;
-    --color-white: #ffffff;
-    --color-cream: #fbf5ef;
-    --color-sand: #f2d3ab;
-    --color-rose: #c69fa5;
-    --color-violet: #8b6d9c;
-    --color-indigo: #494d7e;
-    --color-midnight: #272744;
+    --color-black: oklch(0 0 0); /* #000000 */
+    --color-white: oklch(100% 0 0); /* #ffffff */
+    --color-cream: oklch(97.3% 0.01 67.7); /* #fbf5ef */
+    --color-sand: oklch(88.3% 0.063 73.9); /* #f2d3ab */
+    --color-rose: oklch(74% 0.047 7.9); /* #c69fa5 */
+    --color-violet: oklch(58.1% 0.078 313); /* #8b6d9c */
+    --color-indigo: oklch(43.9% 0.08 279); /* #494d7e */
+    --color-midnight: oklch(28.8% 0.053 282.6); /* #272744 */
 
     --color-bg: var(--color-cream);
     --color-surface: var(--color-sand);
@@ -23,7 +23,7 @@
     --color-high: var(--color-cream);
     --color-low: var(--color-rose);
 
-    /* Sizes */
+    /* Spacing */
     --size-container: 75rem;
 
     --spacing: 0.25rem;

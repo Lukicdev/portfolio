@@ -19,7 +19,7 @@ const { Content, headings } = await render(post);
 
 <Layout title={post.data.title + ' | Bojan Lukic'} description={post.data.description}>
     <Hero title={post.data.title} description={post.data.description} isBlog={true} published={post.data.published} updated={post.data.updated} />
-    <div class="container">
+    <section class="container">
         <div class="post">
             <article>
                 <Content />
@@ -43,7 +43,7 @@ const { Content, headings } = await render(post);
                 }
             </aside>
         </div>
-    </div>
+    </section>
 </Layout>
 
 <script>

@@ -1,13 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import External from '../assets/svg/external.svg';
+import Hero from '../components/Hero.astro';
 ---
 
 <Layout>
-    <h1>About</h1>
-    <p>
-        I'm a software engineer based in <a href="https://en.wikipedia.org/wiki/Novi_Sad" rel="noopener noreferrer" target="_blank"
-            >Serbia, Novi Sad<External width="24" height="24" /></a
-        > where I spend most of my time building software for the web.
-    </p>
+    <Hero
+        title="Hi! I'm Bojan."
+        description="I'm a software engineer based in Serbia, Novi Sad where I spend most of my time building software for the web."
+        isBlog={false}
+    />
+    <section class="container">
+        <div class="about">
+            <p>Testing</p>
+        </div>
+    </section>
 </Layout>
+
+<style>
+    .about {
+        padding: var(--spacing-400) 0;
+
+        @media (min-width: 1080px) {
+            padding: var(--spacing-800) 0;
+        }
+    }
+</style>
