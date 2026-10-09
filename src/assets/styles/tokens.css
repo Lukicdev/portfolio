@@ -24,7 +24,7 @@
     --color-low: var(--color-rose);
 
     /* Spacing */
-    --size-container: 75rem;
+    --size-container: 68.75rem; /* 1100px */
 
     --spacing: 0.25rem;
     --spacing-025: calc(var(--spacing) * 1);
