@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from '@astrojs/sitemap';
 import { externalLinks } from './src/plugins/external-links';
+import { headingAnchors } from './src/plugins/heading-anchors';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,7 +11,7 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     processor: satteri({
-      hastPlugins: [externalLinks],
+      hastPlugins: [externalLinks, headingAnchors],
     }),
   },
   security: {

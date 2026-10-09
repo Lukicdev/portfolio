@@ -154,4 +154,30 @@ const { Content, headings } = await render(post);
     aside h2 {
         margin-bottom: var(--spacing-050);
     }
+
+    article :global(:is(h1, h2, h3, h4, h5, h6)) {
+        scroll-margin-top: var(--spacing-600);
+    }
+
+    article :global(.heading-anchor) {
+        display: inline-flex;
+        align-items: center;
+        margin-inline-start: var(--spacing-050);
+        vertical-align: middle;
+        color: inherit;
+        text-decoration: none;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    article :global(:is(h1, h2, h3, h4, h5, h6):hover > .heading-anchor),
+    article :global(.heading-anchor:focus-visible) {
+        opacity: 1;
+    }
+
+    @media (hover: none) {
+        article :global(.heading-anchor) {
+            opacity: 1;
+        }
+    }
 </style>
