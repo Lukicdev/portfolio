@@ -10,10 +10,13 @@ const navItems = siteConfig.navItems;
     <a href="/" aria-label="Home">
         <Logo width="160px" height="100%" />
     </a>
-    <button type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation" class="board burger">
-        Menu
-        <CloseIcon width="24" height="24" style="transform: rotate(45deg);" />
-    </button>
+    <div class="header-actions">
+        <button type="button" data-theme-toggle>Toggle theme</button>
+        <button type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation" class="board burger">
+            Menu
+            <CloseIcon width="24" height="24" style="transform: rotate(45deg);" />
+        </button>
+    </div>
 </header>
 
 <script>
@@ -33,7 +36,46 @@ const navItems = siteConfig.navItems;
     }
 </script>
 
+<script>
+    function initThemeToggle() {
+        const root = document.documentElement;
+        const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+        if (!toggle || toggle.dataset.bound === 'true') return;
+        toggle.dataset.bound = 'true';
+
+        function currentTheme(): 'light' | 'dark' {
+            const explicit = root.dataset.theme;
+            if (explicit === 'light' || explicit === 'dark') return explicit;
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function syncToggle(theme: 'light' | 'dark') {
+            toggle!.setAttribute('aria-pressed', String(theme === 'dark'));
+            toggle!.textContent = theme === 'dark' ? 'Switch to light' : 'Switch to dark';
+        }
+
+        function applyTheme(theme: 'light' | 'dark') {
+            root.dataset.theme = theme;
+            localStorage.setItem('theme', theme);
+            syncToggle(theme);
+        }
+
+        syncToggle(currentTheme());
+        toggle.addEventListener('click', () => {
+            applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+        });
+    }
+
+    document.addEventListener('astro:page-load', initThemeToggle);
+</script>
+
 <style is:global>
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-100);
+    }
+
     header {
         position: fixed;
         z-index: 100;

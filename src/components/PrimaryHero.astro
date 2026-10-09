@@ -1,7 +1,6 @@
 <section class="primary-hero">
     <h1>Bojan Lukic</h1>
     <p>Software Developer</p>
-    <button type="button" data-theme-toggle>Toggle theme</button>
 </section>
 
 <style>
@@ -28,31 +27,3 @@
         text-transform: uppercase;
     }
 </style>
-
-<script>
-    const root = document.documentElement;
-    const toggle = document.querySelector('[data-theme-toggle]');
-
-    function currentTheme(): 'light' | 'dark' {
-        const explicit = root.dataset.theme;
-        if (explicit === 'light' || explicit === 'dark') return explicit;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    function syncToggle(theme: 'light' | 'dark') {
-        toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
-        if (toggle) toggle.textContent = theme === 'dark' ? 'Switch to light' : 'Switch to dark';
-    }
-
-    function applyTheme(theme: 'light' | 'dark') {
-        root.dataset.theme = theme;
-        localStorage.setItem('theme', theme);
-        syncToggle(theme);
-    }
-
-    syncToggle(currentTheme());
-
-    toggle?.addEventListener('click', () => {
-        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
-    });
-</script>

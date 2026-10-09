@@ -5,9 +5,7 @@
 }
 
 body {
-    transition:
-        background-color 0.3s ease-in-out,
-        color 0.3s ease-in-out;
+    transition: 0.3s ease-in-out;
     margin: 0;
     background-color: var(--color-bg);
 }
