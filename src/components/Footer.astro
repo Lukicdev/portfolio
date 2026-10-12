@@ -29,7 +29,9 @@ const socials = siteConfig.socials;
                     {
                         socials.map((social: { text: string; url: string }) => (
                             <li>
-                                <a target="_blank" rel="noopener noreferrer" href={social.url} aria-label={social.text}>{social.text}</a>
+                                <a target="_blank" rel="noopener noreferrer" href={social.url} aria-label={social.text}>
+                                    {social.text}
+                                </a>
                             </li>
                         ))
                     }
