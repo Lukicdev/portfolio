@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import heroImage from '../assets/img/hero-dark.png';
 ---
 
 <Layout>
@@ -8,6 +9,8 @@ import Hero from '../components/Hero.astro';
         title="Hi! I'm Bojan."
         description="I'm a software engineer based in Serbia, Novi Sad where I spend most of my time building software for the web."
         isBlog={false}
+        imageSrc={heroImage}
+        imageAlt="Hero image"
     />
     <section class="container">
         <div class="about">

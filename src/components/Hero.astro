@@ -1,6 +1,8 @@
 ---
 import Arrow from '../assets/svg/arrow.svg';
 import PixelBackground from '../assets/svg/pixel-background.svg';
+import { Picture } from 'astro:assets';
+import { resolveThemeImages } from '../utils/theme-image';
 
 interface Props {
     title: string;
@@ -8,9 +10,14 @@ interface Props {
     isBlog: boolean;
     published?: Date;
     updated?: Date;
+    imageSrc?: ImageMetadata;
+    imageAlt?: string;
 }
 
-const { title, description, isBlog, published, updated } = Astro.props;
+const { title, description, isBlog, published, updated, imageSrc, imageAlt } = Astro.props;
+const themeImages = imageSrc ? await resolveThemeImages(imageSrc) : undefined;
+const lightImage = themeImages?.light;
+const darkImage = themeImages?.dark;
 
 const formatDate = (date: Date) => {
     const day = date.getUTCDate();
@@ -23,6 +30,50 @@ const formatDate = (date: Date) => {
 ---
 
 <section class="hero">
+    {
+        lightImage && darkImage ? (
+            <>
+                <Picture
+                    width={1600}
+                    height={800}
+                    layout="constrained"
+                    formats={['avif', 'webp', 'jpg']}
+                    fetchpriority="high"
+                    loading="eager"
+                    class="hero-image"
+                    data-theme-variant="light"
+                    src={lightImage}
+                    alt={imageAlt ?? ''}
+                />
+                <Picture
+                    width={1600}
+                    height={800}
+                    layout="constrained"
+                    formats={['avif', 'webp', 'jpg']}
+                    fetchpriority="high"
+                    loading="eager"
+                    class="hero-image"
+                    data-theme-variant="dark"
+                    src={darkImage}
+                    alt={imageAlt ?? ''}
+                />
+            </>
+        ) : (
+            imageSrc && (
+                <Picture
+                    width={1600}
+                    height={800}
+                    layout="constrained"
+                    formats={['avif', 'webp', 'jpg']}
+                    fetchpriority="high"
+                    loading="eager"
+                    class="hero-image"
+                    src={imageSrc}
+                    alt={imageAlt ?? ''}
+                />
+            )
+        )
+    }
     <div class="container">
         {
             isBlog && (
@@ -64,6 +115,42 @@ const formatDate = (date: Date) => {
         padding-top: var(--spacing-600);
         padding-bottom: var(--spacing-600);
         position: relative;
+    }
+
+    .container {
+        position: relative;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right;
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .hero-image[data-theme-variant='dark'] {
+        display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) .hero-image[data-theme-variant='light'] {
+            display: none;
+        }
+
+        :root:not([data-theme='light']) .hero-image[data-theme-variant='dark'] {
+            display: block;
+        }
+    }
+
+    :root[data-theme='dark'] .hero-image[data-theme-variant='light'] {
+        display: none;
+    }
+
+    :root[data-theme='dark'] .hero-image[data-theme-variant='dark'] {
+        display: block;
     }
 
     .description {
