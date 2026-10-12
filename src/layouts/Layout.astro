@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import { SEO } from 'astro-seo';
 import siteConfig from '../data/site-config';
@@ -52,7 +51,6 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
                 meta: [{ name: 'author', content: siteConfig.author }]
             }}
         />
-        <ClientRouter />
     </head>
     <body>
         <Header />
@@ -62,16 +60,3 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
         <Footer />
     </body>
 </html>
-
-<script is:inline>
-    function applyStoredTheme() {
-        try {
-            var theme = localStorage.getItem('theme');
-            if (theme === 'light' || theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', theme);
-            }
-        } catch (e) {}
-    }
-    applyStoredTheme();
-    document.addEventListener('astro:after-swap', applyStoredTheme);
-</script>

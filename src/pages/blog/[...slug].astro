@@ -47,15 +47,9 @@ const { Content, headings } = await render(post);
 </Layout>
 
 <script>
-    let stopToc = () => {};
+    const toc = document.querySelector('.toc');
 
-    function initToc() {
-        stopToc();
-        stopToc = () => {};
-
-        const toc = document.querySelector('.toc');
-        if (!toc) return;
-
+    if (toc) {
         const items = [...toc.querySelectorAll('a')].flatMap((link) => {
             const id = decodeURIComponent(link.hash.slice(1));
             const heading = document.getElementById(id);
@@ -100,15 +94,7 @@ const { Content, headings } = await render(post);
         document.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
         window.addEventListener('hashchange', update);
-
-        stopToc = () => {
-            document.removeEventListener('scroll', update);
-            window.removeEventListener('resize', update);
-            window.removeEventListener('hashchange', update);
-        };
     }
-
-    document.addEventListener('astro:page-load', initToc);
 </script>
 
 <style>

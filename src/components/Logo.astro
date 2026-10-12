@@ -9,7 +9,7 @@ interface Props {
 const { width, height } = Astro.props;
 ---
 
-<LogoMark class="logo" width={width} height={height} transition:persist />
+<LogoMark class="logo" width={width} height={height} />
 
 <script>
     for (const character of document.querySelectorAll('.logo path[data-character]')) {

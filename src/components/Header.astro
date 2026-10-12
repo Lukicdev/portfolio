@@ -14,7 +14,7 @@ const navItems = siteConfig.navItems;
         <button type="button" data-theme-toggle>Toggle theme</button>
         <button type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation" class="board burger">
             Menu
-            <CloseIcon width="24" height="24" style="transform: rotate(45deg);" />
+            <CloseIcon width="24" height="24" class="close-icon" />
         </button>
     </div>
 </header>
@@ -26,21 +26,13 @@ const navItems = siteConfig.navItems;
     if (burger && header) {
         burger.addEventListener('click', () => {
             header.classList.toggle('open');
-
-            if (header.classList.contains('open')) {
-                burger.querySelector('svg')?.style.setProperty('transform', 'rotate(0deg)');
-            } else {
-                burger.querySelector('svg')?.style.setProperty('transform', 'rotate(45deg)');
-            }
         });
     }
 
-    function initThemeToggle() {
-        const root = document.documentElement;
-        const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-        if (!toggle || toggle.dataset.bound === 'true') return;
-        toggle.dataset.bound = 'true';
+    const root = document.documentElement;
+    const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
+    if (toggle) {
         function currentTheme(): 'light' | 'dark' {
             const explicit = root.dataset.theme;
             if (explicit === 'light' || explicit === 'dark') return explicit;
@@ -63,8 +55,6 @@ const navItems = siteConfig.navItems;
             applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
         });
     }
-
-    document.addEventListener('astro:page-load', initThemeToggle);
 </script>
 
 <style is:global>
@@ -129,5 +119,14 @@ const navItems = siteConfig.navItems;
             4px 0 0 0 var(--color-ink),
             inset 0 4px 0 0 var(--color-high),
             inset 0 -6px 0 0 var(--color-surface);
+    }
+
+    .close-icon {
+        transform: rotate(45deg);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .open .close-icon {
+        transform: rotate(0deg);
     }
 </style>

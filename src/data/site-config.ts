@@ -26,7 +26,7 @@ const siteConfig: SiteConfig = {
     navItems: [
         { text: 'Home', url: '/' },
         { text: 'About', url: '/about' },
-        { text: 'Projects', url: '/projects' },
+        // { text: 'Projects', url: '/projects' },
         { text: 'Blog', url: '/blog' }
     ]
 };

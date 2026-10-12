@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
 body {
     transition: 0.3s ease-in-out;
     margin: 0;

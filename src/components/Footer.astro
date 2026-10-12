@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import PixelBackground from '../assets/svg/pixel-background.svg';
 import siteConfig from '../data/site-config';
+import Arrow from '../assets/svg/arrow.svg';
 
 const navItems = siteConfig.navItems;
 ---
@@ -25,13 +26,33 @@ const navItems = siteConfig.navItems;
             <Logo width="100%" height="100%" />
         </a>
     </div>
-    <PixelBackground width="100%" />
+    <div class="copyright">
+        <p>
+            &copy; {new Date().getFullYear()}
+            {siteConfig.author}. All rights reserved.
+        </p>
+        <button type="button" class="back-to-top">Back to top <Arrow width="16" height="16" /></button>
+    </div>
+    <PixelBackground width="100%" height="48" />
 </footer>
+
+<script>
+    const button = document.querySelector<HTMLButtonElement>('.back-to-top');
+
+    button?.addEventListener('click', () => {
+        window.scrollTo({ top: 0 });
+
+        const main = document.querySelector('main');
+        if (main instanceof HTMLElement) {
+            main.tabIndex = -1;
+            main.focus({ preventScroll: true });
+        }
+    });
+</script>
 
 <style is:global>
     footer {
         display: flex;
-        justify-content: space-between;
         height: 100vh;
         min-height: fit-content;
         padding-top: var(--spacing-600);
@@ -46,6 +67,7 @@ const navItems = siteConfig.navItems;
         justify-content: center;
         align-items: center;
         padding: 0 var(--spacing-100);
+        margin-top: auto;
 
         @media (min-width: 1080px) {
             padding: 0 var(--spacing-200);
@@ -54,6 +76,29 @@ const navItems = siteConfig.navItems;
 
     .footer-logo a {
         width: 100%;
+    }
+
+    .copyright {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 var(--spacing-200);
+        font-size: var(--font-size-sm);
+    }
+
+    .back-to-top {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-025);
+    }
+
+    .back-to-top .arrow {
+        transform: rotate(90deg);
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .back-to-top:hover .arrow {
+        transform: translateY(-3px) rotate(90deg);
     }
 
     .pixel-background path {

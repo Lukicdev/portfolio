@@ -35,19 +35,19 @@ const formatDate = (date: Date) => {
         }
 
         <h1>{title}</h1>
-        {description && <h2 style="max-width: 80ch;">{description}</h2>}
+        {description && <h2 class="description">{description}</h2>}
         {
             isBlog && (
                 <div class="date">
                     {published && (
                         <span>
-                            <span style="font-style: italic; color: var(--color-text-muted);">Published on </span>
+                            <span class="date-label">Published on </span>
                             <time datetime={published.toISOString()}>{formatDate(published)}</time>
                         </span>
                     )}
                     {updated && (
                         <span>
-                            <span style="font-style: italic; color: var(--color-text-muted);"> Last updated on </span>
+                            <span class="date-label"> Last updated on </span>
                             <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
                         </span>
                     )}
@@ -55,7 +55,7 @@ const formatDate = (date: Date) => {
             )
         }
     </div>
-    <PixelBackground width="100%" />
+    <PixelBackground width="100%" height="48" />
 </section>
 
 <style>
@@ -64,6 +64,10 @@ const formatDate = (date: Date) => {
         padding-top: var(--spacing-600);
         padding-bottom: var(--spacing-600);
         position: relative;
+    }
+
+    .description {
+        max-width: 80ch;
     }
 
     .pixel-background {
@@ -90,6 +94,11 @@ const formatDate = (date: Date) => {
         @media (min-width: 1080px) {
             flex-direction: row;
         }
+    }
+
+    .date-label {
+        font-style: italic;
+        color: var(--color-text-muted);
     }
 
     h1 {
