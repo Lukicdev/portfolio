@@ -20,8 +20,8 @@ const siteConfig: SiteConfig = {
             url: 'https://www.linkedin.com/in/bojanlukic/',
             icon: 'linkedin'
         },
-        { text: 'GitHub', url: 'https://github.com/bojanlukic', icon: 'github' },
-        { text: 'Email', url: 'mailto:bojanlukic@gmail.com', icon: 'email' }
+        { text: 'GitHub', url: 'https://github.com/Lukicdev', icon: 'github' },
+        { text: 'Email', url: 'mailto:bojanitlukic@gmail.com', icon: 'email' }
     ],
     navItems: [
         { text: 'Home', url: '/' },

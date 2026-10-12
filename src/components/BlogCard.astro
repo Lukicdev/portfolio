@@ -49,7 +49,7 @@ const { title, published, slug }: Props = Astro.props;
     a {
         display: grid;
         grid-template-columns: repeat(9, 1fr);
-        gap: var(--spacing-100);
+        gap: var(--spacing-025);
         align-items: center;
         padding: var(--spacing-025) 0;
         text-decoration: none;
@@ -79,6 +79,7 @@ const { title, published, slug }: Props = Astro.props;
         display: flex;
         align-items: center;
         gap: var(--spacing-050);
+        line-height: 1;
 
         @media (min-width: 1080px) {
             font-size: var(--font-size-3xl);
