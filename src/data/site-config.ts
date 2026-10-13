@@ -12,7 +12,7 @@ const siteConfig: SiteConfig = {
     title: 'Bojan Lukić - Software Developer',
     author: 'Bojan Lukić',
     description: 'Bojan Lukić is a software developer with a passion for building web applications.',
-    url: 'https://blukic.com',
+    url: 'https://bojanlukic.dev',
     image: '/images/logo.png',
     socials: [
         {

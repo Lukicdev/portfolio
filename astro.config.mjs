@@ -7,7 +7,7 @@ import { headingAnchors } from './src/plugins/heading-anchors';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://blukic.com',
+  site: 'https://bojanlukic.dev',
   integrations: [sitemap()],
   markdown: {
     processor: satteri({

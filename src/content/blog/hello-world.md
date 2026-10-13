@@ -33,7 +33,7 @@ External (should get icon + target + rel):
 - [DuckDuckGo](https://duckduckgo.com)
 - [Protocol-relative](//duckduckgo.com/about)
 - [Uppercase](HTTPS://DuckDuckGo.com)
-- [Subdomain](https://demo.blukic.com)
+- [Subdomain](https://demo.bojanlukic.dev)
 - [Other port](https://example.com:8080/x)
 
 Internal (should stay untouched):
@@ -41,13 +41,13 @@ Internal (should stay untouched):
 - [Relative](/blog/other-post)
 - [Anchor](#section)
 - [Query](?page=2)
-- [Own domain](https://blukic.com/blog)
-- [www](https://www.blukic.com/about)
-- [Trailing dot](https://blukic.com./about)
+- [Own domain](https://bojanlukic.dev/blog)
+- [www](https://www.bojanlukic.dev/about)
+- [Trailing dot](https://bojanlukic.dev./about)
 
 Skipped by the protocol check (untouched):
 
-- [Mail](mailto:me@blukic.com)
+- [Mail](mailto:me@bojanlukic.dev)
 - [Phone](tel:+381601234567)
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque aliquet nisi nec ligula convallis, vel scelerisque nunc tristique. Mauris neque nulla, euismod in nibh ut, malesuada scelerisque arcu. Nulla dolor sem, consequat at porta nec, placerat eu erat. Donec condimentum sollicitudin arcu, sit amet molestie quam pretium eget. Integer tempus magna id quam egestas luctus. Donec massa justo, laoreet eget suscipit non, accumsan eget turpis. Cras interdum ex mi, pharetra egestas tellus vulputate ac. Curabitur vitae consequat nisi. Nunc sed consectetur massa. Vestibulum dignissim dolor massa, sed vestibulum erat suscipit quis. Curabitur non justo nec mauris fermentum imperdiet. Mauris pretium nisi ac est dictum congue. Donec dignissim nisl nunc. Proin aliquam ultrices tristique. [Home](/)

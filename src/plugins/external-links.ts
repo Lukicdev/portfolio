@@ -2,8 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { defineHastPlugin } from 'satteri';
 
-const BASE = 'https://blukic.com';
-const INTERNAL_HOSTS = new Set(['blukic.com', 'www.blukic.com']);
+const BASE = 'https://bojanlukic.dev';
+const INTERNAL_HOSTS = new Set(['bojanlukic.dev', 'www.bojanlukic.dev']);
 const PROTOCOLS = new Set(['http:', 'https:']);
 
 const icon = readFileSync(new URL('../assets/svg/external.svg', import.meta.url), 'utf8')
@@ -27,7 +27,7 @@ function isExternal(href: string): boolean {
     if (!PROTOCOLS.has(url.protocol)) return false;
 
     // URL already lowercases the host and drops the port.
-    // Strip the trailing dot ("blukic.com.") that DNS allows.
+    // Strip the trailing dot ("bojanlukic.dev.") that DNS allows.
     const host = url.hostname.replace(/\.$/, '');
     return !INTERNAL_HOSTS.has(host);
 }
