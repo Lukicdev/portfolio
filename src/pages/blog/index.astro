@@ -15,7 +15,6 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valu
     <Hero
         title="The Archive"
         description="Notes and reading reflections on topics I find interesting — mostly technology, programming, gaming, finances, and some personal stuff."
-        isBlog={false}
         imageSrc={heroImage}
         imageAlt="Hero image"
     />
