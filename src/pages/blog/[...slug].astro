@@ -18,7 +18,7 @@ const { Content, headings } = await render(post);
 ---
 
 <Layout title={post.data.title + ' | Bojan Lukic'} description={post.data.description}>
-    <Hero title={post.data.title} description={post.data.description} isBlog={true} published={post.data.published} updated={post.data.updated} />
+    <Hero title={post.data.title} description={post.data.description} isBlog published={post.data.published} updated={post.data.updated} />
     <section class="container">
         <div class="post">
             <article>
