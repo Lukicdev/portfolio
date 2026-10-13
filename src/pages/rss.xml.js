@@ -1,0 +1,40 @@
+import rss from '@astrojs/rss';
+import { getCollection, render } from 'astro:content';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import sanitizeHtml from 'sanitize-html';
+import siteConfig from '../data/site-config';
+
+export async function GET(context) {
+    const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+    const container = await AstroContainer.create();
+
+    const items = await Promise.all(
+        posts.map(async (post) => {
+            const { Content } = await render(post);
+            const html = await container.renderToString(Content);
+            const sanitized = sanitizeHtml(html, {
+                allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
+            });
+
+            return {
+                title: post.data.title,
+                description: post.data.description,
+                pubDate: post.data.published,
+                link: `/blog/${post.id}`,
+                content: sanitized
+            };
+        })
+    );
+
+    return rss({
+        title: siteConfig.title,
+        description: siteConfig.description,
+        site: context.site,
+        items,
+        customData: [
+            `<language>en-us</language>`,
+            `<managingEditor>${siteConfig.author}</managingEditor>`,
+            `<webMaster>${siteConfig.author}</webMaster>`
+        ].join('')
+    });
+}
