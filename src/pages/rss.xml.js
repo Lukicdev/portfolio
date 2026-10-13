@@ -30,9 +30,13 @@ export async function GET(context) {
         title: siteConfig.title,
         description: siteConfig.description,
         site: context.site,
+        xmlns: {
+            atom: 'http://www.w3.org/2005/Atom',
+        },
         items,
         customData: [
             `<language>en-us</language>`,
+            `<atom:link href="${new URL('/rss.xml', context.site)}" rel="self" type="application/rss+xml" />`,
             `<managingEditor>${siteConfig.author}</managingEditor>`,
             `<webMaster>${siteConfig.author}</webMaster>`
         ].join('')
