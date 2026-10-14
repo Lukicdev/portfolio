@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Chevron from '../../assets/svg/chevron.svg';
 import Hero from '../../components/Hero.astro';
+import { canonicalUrl } from '../../utils/schema/constants';
+import type { SchemaPageContext } from '../../utils/schema';
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
@@ -15,9 +17,20 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
+
+const pageContext: SchemaPageContext = {
+    pageType: 'blogPost',
+    canonicalUrl: canonicalUrl(Astro.url.pathname),
+    title: post.data.title,
+    description: post.data.description,
+    publishDate: post.data.published,
+    updatedDate: post.data.updated,
+    featureImageUrl: post.data.imageSrc ? canonicalUrl(post.data.imageSrc) : undefined,
+    wordCount: (post.body ?? '').split(/\s+/).length
+};
 ---
 
-<Layout title={post.data.title + ' | Bojan Lukic'} description={post.data.description}>
+<Layout title={post.data.title} description={post.data.description} pageContext={pageContext}>
     <Hero title={post.data.title} description={post.data.description} isBlog published={post.data.published} updated={post.data.updated} />
     <section class="container">
         <div class="post">

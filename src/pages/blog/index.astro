@@ -4,20 +4,21 @@ import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/Hero.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import heroImage from '../../assets/img/hero-dark.png';
+import { BLOG_DESCRIPTION, BLOG_TITLE, canonicalUrl } from '../../utils/schema/constants';
+import type { SchemaPageContext } from '../../utils/schema';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+
+const pageContext: SchemaPageContext = {
+    pageType: 'blogListing',
+    canonicalUrl: canonicalUrl('/blog'),
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION
+};
 ---
 
-<Layout
-    title="Blog | Bojan Lukic"
-    description="Notes and reading reflections on topics I find interesting — mostly technology, programming, gaming, finances, and some personal stuff."
->
-    <Hero
-        title="The Archive"
-        description="Notes and reading reflections on topics I find interesting — mostly technology, programming, gaming, finances, and some personal stuff."
-        imageSrc={heroImage}
-        imageAlt="Hero image"
-    />
+<Layout title={BLOG_TITLE} description={BLOG_DESCRIPTION} pageContext={pageContext}>
+    <Hero title="The Archive" description={BLOG_DESCRIPTION} imageSrc={heroImage} imageAlt="Hero image" />
     <section class="blog-list">
         <div class="container">
             <div class="table-header">

@@ -2,11 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import PrimaryHero from '../components/PrimaryHero.astro';
 import siteConfig from '../data/site-config';
+import { canonicalUrl } from '../utils/schema/constants';
+import type { SchemaPageContext } from '../utils/schema';
 
 const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
+
+const pageContext: SchemaPageContext = {
+    pageType: 'homepage',
+    canonicalUrl: canonicalUrl('/'),
+    title,
+    description
+};
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} pageContext={pageContext}>
     <PrimaryHero />
 
     <section class="scroll-section">

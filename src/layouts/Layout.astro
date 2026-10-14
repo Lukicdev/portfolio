@@ -4,14 +4,34 @@ import { SEO } from 'astro-seo';
 import siteConfig from '../data/site-config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SchemaGraph from '../components/SchemaGraph.astro';
+import type { SchemaPageContext } from '../utils/schema';
+import { canonicalUrl, SITE_URL } from '../utils/schema/constants';
 import '../assets/styles/index.css';
 
 interface Props {
     title?: string;
     description?: string;
+    pageContext?: SchemaPageContext;
+    noindex?: boolean;
 }
 
-const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
+const { title = siteConfig.title, description = siteConfig.description, pageContext, noindex = false } = Astro.props;
+
+const pageTitle = title !== siteConfig.title ? title : undefined;
+const documentTitle = pageTitle ? `${pageTitle} · ${siteConfig.title}` : siteConfig.title;
+const canonical = canonicalUrl(Astro.url.pathname);
+const isArticle = pageContext?.pageType === 'blogPost' && pageContext.publishDate !== undefined;
+const ogImage = pageContext?.featureImageUrl ?? canonicalUrl('/web-app-manifest-512x512.png');
+const ogImageAlt = pageTitle ?? siteConfig.author;
+const article =
+    isArticle && pageContext?.publishDate
+        ? {
+              publishedTime: pageContext.publishDate.toISOString(),
+              ...(pageContext.updatedDate ? { modifiedTime: pageContext.updatedDate.toISOString() } : {}),
+              authors: [`${SITE_URL}/about`]
+          }
+        : undefined;
 ---
 
 <!doctype html>
@@ -38,23 +58,48 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
         <meta name="generator" content={Astro.generator} />
         <Font cssVariable="--font-jersey-20" preload />
         <SEO
-            title={title}
+            title={documentTitle}
             description={description}
+            canonical={canonical}
+            noindex={noindex}
             openGraph={{
                 basic: {
-                    title: title,
-                    type: 'website',
-                    image: '/favicon.svg'
-                }
+                    title: documentTitle,
+                    type: isArticle ? 'article' : 'website',
+                    image: ogImage,
+                    url: canonical
+                },
+                optional: {
+                    description,
+                    locale: 'en_US',
+                    siteName: siteConfig.title
+                },
+                image: {
+                    alt: ogImageAlt,
+                    ...(pageContext?.featureImageUrl ? {} : { type: 'image/png', width: 512, height: 512 })
+                },
+                article
+            }}
+            twitter={{
+                card: 'summary_large_image',
+                title: documentTitle,
+                description,
+                image: ogImage,
+                imageAlt: ogImageAlt
             }}
             extend={{
-                meta: [{ name: 'author', content: siteConfig.author }],
+                meta: [
+                    { name: 'author', content: siteConfig.author },
+                    { name: 'theme-color', content: '#fbf5ef', media: '(prefers-color-scheme: light)' },
+                    { name: 'theme-color', content: '#272744', media: '(prefers-color-scheme: dark)' }
+                ],
                 link: [
                     { rel: 'sitemap', href: '/sitemap-index.xml' },
                     { rel: 'alternate', type: 'application/rss+xml', href: '/rss.xml', title: 'RSS' }
                 ]
             }}
         />
+        {pageContext && <SchemaGraph pageContext={pageContext} />}
     </head>
     <body>
         <a class="skip-to-content" href="#content">Skip to content</a>

@@ -8,7 +8,14 @@ import { headingAnchors } from './src/plugins/heading-anchors';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://bojanlukic.dev',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return path !== '/schemamap.xml' && path !== '/llms.txt' && !path.startsWith('/schema/');
+      },
+    }),
+  ],
   markdown: {
     processor: satteri({
       hastPlugins: [externalLinks, headingAnchors],

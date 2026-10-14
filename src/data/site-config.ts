@@ -9,7 +9,7 @@ type SiteConfig = {
 };
 
 const siteConfig: SiteConfig = {
-    title: 'Bojan Lukić - Software Developer',
+    title: 'BojanLukic.dev',
     author: 'Bojan Lukić',
     description: 'Bojan Lukić is a software developer with a passion for building web applications.',
     url: 'https://bojanlukic.dev',
