@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BlogCard from './BlogCard.astro';
+import Arrow from '../assets/svg/arrow.svg';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf()).slice(0, 5);
+---
+
+<section class="latest-articles">
+    <div class="container">
+        <h2>Latest articles</h2>
+        <div class="latest-articles-list">
+            {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+        </div>
+        <a class="latest-articles-cta" href="/blog">
+            View All articles
+            <Arrow width="16" height="16" />
+        </a>
+    </div>
+</section>
+
+<style>
+    .latest-articles {
+        padding: var(--spacing-400) 0;
+
+        @media (min-width: 1080px) {
+            padding: var(--spacing-800) 0;
+        }
+    }
+
+    .latest-articles-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-050);
+        margin-top: var(--spacing-200);
+        text-decoration: none;
+    }
+
+    .latest-articles-cta .arrow {
+        transform: rotate(180deg);
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .latest-articles-cta:hover .arrow {
+        transform: translateX(3px) rotate(180deg);
+    }
+</style>

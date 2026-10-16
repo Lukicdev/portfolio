@@ -1,0 +1,71 @@
+---
+
+---
+
+<section class="faq">
+    <div class="container">
+        <div id="accordionGroup" class="accordion">
+            <h3>
+                <button type="button" aria-expanded="true" class="accordion-trigger" aria-controls="sect1" id="accordion1id">
+                    <span class="accordion-title">
+                        Personal Information
+                        <span class="accordion-icon"></span>
+                    </span>
+                </button>
+            </h3>
+            <div id="sect1" role="region" aria-labelledby="accordion1id" class="accordion-panel">
+                <p>test content</p>
+            </div>
+            <h3>
+                <button type="button" aria-expanded="false" class="accordion-trigger" aria-controls="sect2" id="accordion2id">
+                    <span class="accordion-title">
+                        Billing Address
+                        <span class="accordion-icon"></span>
+                    </span>
+                </button>
+            </h3>
+            <div id="sect2" role="region" aria-labelledby="accordion2id" class="accordion-panel" hidden="">
+                <p>test content</p>
+            </div>
+            <h3>
+                <button type="button" aria-expanded="false" class="accordion-trigger" aria-controls="sect3" id="accordion3id">
+                    <span class="accordion-title">
+                        Shipping Address
+                        <span class="accordion-icon"></span>
+                    </span>
+                </button>
+            </h3>
+            <div id="sect3" role="region" aria-labelledby="accordion3id" class="accordion-panel" hidden="">
+                <p>test content</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const triggers = document.querySelectorAll<HTMLButtonElement>('#accordionGroup button[aria-expanded]');
+
+    for (const trigger of triggers) {
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+
+        if (panel instanceof HTMLElement) {
+            trigger.addEventListener('click', () => {
+                const expanded = trigger.getAttribute('aria-expanded') === 'true';
+
+                trigger.setAttribute('aria-expanded', String(!expanded));
+                panel.hidden = expanded;
+            });
+        }
+    }
+</script>
+
+<style>
+    .faq {
+        padding: 4rem 0;
+
+        @media (min-width: 1024px) {
+            padding: 8rem 0;
+        }
+    }
+</style>

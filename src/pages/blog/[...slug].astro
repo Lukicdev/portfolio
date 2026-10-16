@@ -44,7 +44,7 @@ const pageContext: SchemaPageContext = {
                         <nav class="toc" aria-label="Table of contents">
                             <ul>
                                 {headings.map((heading) => (
-                                    <li>
+                                    <li data-heading={heading.depth}>
                                         <a href={`#${heading.slug}`}>
                                             <Chevron width="24" height="24" /> {heading.text}
                                         </a>
@@ -121,6 +121,11 @@ const pageContext: SchemaPageContext = {
             align-items: start;
             gap: var(--spacing-400);
         }
+    }
+
+    [data-heading='3'],
+    [data-heading='4'] {
+        margin-left: var(--spacing-050);
     }
 
     aside {

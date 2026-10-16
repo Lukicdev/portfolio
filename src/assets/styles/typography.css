@@ -30,7 +30,17 @@ h1 {
 }
 
 h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-400);
+}
+
+.post h2 {
+    margin-bottom: var(--spacing-200);
+}
+
+h3 {
     font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-200);
 }
 
 p {

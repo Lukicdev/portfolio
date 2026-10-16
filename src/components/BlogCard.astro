@@ -21,7 +21,7 @@ const { title, published, slug }: Props = Astro.props;
                 })
             }
         </time>
-        <h2 class="blog-card-title">{title}</h2>
+        <h3 class="blog-card-title">{title}</h3>
         <Arrow width="24" height="24" />
     </a>
 </article>
@@ -51,7 +51,7 @@ const { title, published, slug }: Props = Astro.props;
         grid-template-columns: repeat(9, 1fr);
         gap: var(--spacing-025);
         align-items: center;
-        padding: var(--spacing-025) 0;
+        padding: var(--spacing-100) 0;
         text-decoration: none;
 
         @media (min-width: 1080px) {
@@ -80,6 +80,7 @@ const { title, published, slug }: Props = Astro.props;
         align-items: center;
         gap: var(--spacing-050);
         line-height: 1;
+        margin-bottom: 0;
 
         @media (min-width: 1080px) {
             font-size: var(--font-size-3xl);

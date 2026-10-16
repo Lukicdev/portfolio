@@ -38,7 +38,7 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Jersey 15',
+      name: 'Jersey 20',
       cssVariable: '--font-jersey-20',
       display: 'swap',
       options: {

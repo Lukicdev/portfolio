@@ -6,6 +6,7 @@ import BlogCard from '../../components/BlogCard.astro';
 import heroImage from '../../assets/img/hero-dark.png';
 import { BLOG_DESCRIPTION, BLOG_TITLE, canonicalUrl } from '../../utils/schema/constants';
 import type { SchemaPageContext } from '../../utils/schema';
+import bookIdle1 from '../../../public/book-idle1.png';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 
@@ -21,11 +22,23 @@ const pageContext: SchemaPageContext = {
     <Hero title="The Archive" description={BLOG_DESCRIPTION} imageSrc={heroImage} imageAlt="Hero image" />
     <section class="blog-list">
         <div class="container">
+            <h2>Read my latest articles</h2>
             <div class="table-header">
                 <span>Date</span>
                 <span>Title</span>
             </div>
-            {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+            <div class="book-container">
+                <div class="book-rail">
+                    <img class="book" src={bookIdle1.src} alt="" />
+                </div>
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+            </div>
         </div>
     </section>
 </Layout>
@@ -58,5 +71,32 @@ const pageContext: SchemaPageContext = {
 
     .table-header > span:last-child {
         grid-column: span 7;
+    }
+
+    .book-container {
+        position: relative;
+    }
+
+    .book-rail {
+        position: absolute;
+        top: -8rem;
+        right: -10rem;
+        bottom: 0;
+        width: 20rem;
+        pointer-events: none;
+    }
+
+    .book {
+        width: 20rem;
+        animation: book-idle 1s linear infinite alternate;
+    }
+
+    @keyframes book-idle {
+        from {
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(-1rem);
+        }
     }
 </style>

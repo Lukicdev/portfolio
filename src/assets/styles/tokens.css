@@ -43,6 +43,7 @@
     --font-size-2xl: 2rem; /* 32px */
     --font-size-3xl: 2.5rem; /* 40px */
     --font-size-10xl: 6rem; /* 96px */
+    --font-size-12xl: 8rem; /* 128px */
 }
 
 /* Dark theme: flip the ends of the scale */

@@ -36,6 +36,8 @@ External (should get icon + target + rel):
 - [Subdomain](https://demo.bojanlukic.dev)
 - [Other port](https://example.com:8080/x)
 
+### sub-sub heading
+
 Internal (should stay untouched):
 
 - [Relative](/blog/other-post)
