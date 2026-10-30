@@ -68,15 +68,18 @@ const tags = uniqueTags(rawTags);
 
     .blog-card .arrow {
         justify-self: right;
-        position: absolute;
         right: 0;
         top: 50%;
         transform: translateY(-50%) rotate(180deg);
-        opacity: 0;
-        transition:
-            opacity 0.2s ease-in-out,
-            visibility 0.2s ease-in-out;
-        visibility: hidden;
+        position: absolute;
+
+        @media (min-width: 1080px) {
+            opacity: 0;
+            transition:
+                opacity 0.2s ease-in-out,
+                visibility 0.2s ease-in-out;
+            visibility: hidden;
+        }
     }
 
     .blog-card:hover .arrow,
