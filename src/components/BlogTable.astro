@@ -99,12 +99,17 @@ const { posts, title, showBook, showCta }: Props = Astro.props;
     }
 
     .book-rail {
-        position: absolute;
-        top: -8rem;
-        right: -10rem;
-        bottom: 0;
-        width: 20rem;
-        pointer-events: none;
+        display: none;
+        
+        @media (min-width: 1080px) {
+            display: block;
+            position: absolute;
+            top: -8rem;
+            right: -10rem;
+            bottom: 0;
+            width: 20rem;
+            pointer-events: none;
+        }
     }
 
     .book {

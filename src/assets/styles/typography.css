@@ -13,6 +13,10 @@ h5,
 h6,
 p {
     margin: 0;
+    text-wrap: balance;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+	word-break: break-word;
 }
 
 h1,
