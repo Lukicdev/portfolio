@@ -4,8 +4,8 @@ import PrimaryHero from '../components/PrimaryHero.astro';
 import siteConfig from '../data/site-config';
 import { canonicalUrl } from '../utils/schema/constants';
 import type { SchemaPageContext } from '../utils/schema';
-import FAQ from '../components/FAQ.astro';
-import LatestArticles from '../components/LatestArticles.astro';
+import BlogTable from '../components/BlogTable.astro';
+import { getCollection } from 'astro:content';
 
 const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
 
@@ -15,10 +15,11 @@ const pageContext: SchemaPageContext = {
     title,
     description
 };
+
+const latestPosts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf()).slice(0, 5);
 ---
 
 <Layout title={title} description={description} pageContext={pageContext}>
     <PrimaryHero />
-    <LatestArticles />
-    <FAQ />
+    <BlogTable posts={latestPosts} title="Latest articles" showCta />
 </Layout>

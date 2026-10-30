@@ -93,7 +93,10 @@ const formatDate = (date: Date) => {
                         <>
                             <span class="date-label">Filed under </span>
                             {tags.map((tag, index) => (
-                                <span>{index > 0 && ', '}<a href={tag.href}>{tag.name}</a></span>
+                                <span>
+                                    {index > 0 && ', '}
+                                    <a href={tag.href}>{tag.name}</a>
+                                </span>
                             ))}
                         </>
                     )}

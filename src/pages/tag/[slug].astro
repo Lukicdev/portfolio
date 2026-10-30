@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/Hero.astro';
-import BlogCard from '../../components/BlogCard.astro';
+import BlogTable from '../../components/BlogTable.astro';
 import heroImage from '../../assets/img/hero-dark.png';
 import { canonicalUrl } from '../../utils/schema/constants';
 import type { SchemaPageContext } from '../../utils/schema';
@@ -36,45 +36,5 @@ const breadcrumb = [
 
 <Layout title={name} description={description} pageContext={pageContext}>
     <Hero title={name} description={description} imageSrc={heroImage} imageAlt="" breadcrumb={breadcrumb} />
-    <section class="blog-list">
-        <div class="container">
-            <h2>{posts.length === 1 ? '1 article' : `${posts.length} articles`}</h2>
-            <div class="table-header">
-                <span>Date</span>
-                <span>Title</span>
-            </div>
-            {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} tags={post.data.tags} />)}
-        </div>
-    </section>
+    <BlogTable posts={posts} showBook />
 </Layout>
-
-<style>
-    .blog-list {
-        padding: var(--spacing-400) 0;
-
-        @media (min-width: 1080px) {
-            padding: var(--spacing-800) 0;
-        }
-    }
-
-    .table-header {
-        display: grid;
-        grid-template-columns: repeat(9, 1fr);
-        gap: var(--spacing-025);
-        padding: var(--spacing-050) 0;
-        color: var(--color-text-muted);
-        font-style: italic;
-
-        @media (min-width: 1080px) {
-            gap: var(--spacing-200);
-        }
-    }
-
-    .table-header > span:first-child {
-        grid-column: span 2;
-    }
-
-    .table-header > span:last-child {
-        grid-column: span 7;
-    }
-</style>
