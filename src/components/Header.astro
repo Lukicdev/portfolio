@@ -12,7 +12,7 @@ const navItems = siteConfig.navItems;
     </a>
     <div class="header-actions">
         <button type="button" data-theme-toggle>Toggle theme</button>
-        <button type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation" class="board burger">
+        <button type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation" class="burger button">
             Menu
             <CloseIcon width="24" height="24" class="close-icon" />
         </button>
@@ -90,35 +90,11 @@ const navItems = siteConfig.navItems;
         font-size: var(--font-size-lg);
         align-items: center;
         transition: color 0.3s ease-in-out;
+        width: 15rem;
 
         svg {
             transition: transform 0.3s ease-in-out;
         }
-    }
-
-    .board {
-        padding: 0.75rem 0.75rem 0.625rem;
-        background-color: var(--color-surface);
-        width: 15rem;
-        position: relative;
-        box-shadow:
-            0 -4px 0 0 var(--color-ink),
-            0 4px 0 0 var(--color-ink),
-            -4px 0 0 0 var(--color-ink),
-            4px 0 0 0 var(--color-ink),
-            inset 0 4px 0 0 var(--color-high),
-            inset 0 -6px 0 0 var(--color-low);
-    }
-
-    .burger:hover {
-        background-color: var(--color-high);
-        box-shadow:
-            0 -4px 0 0 var(--color-ink),
-            0 4px 0 0 var(--color-ink),
-            -4px 0 0 0 var(--color-ink),
-            4px 0 0 0 var(--color-ink),
-            inset 0 4px 0 0 var(--color-high),
-            inset 0 -6px 0 0 var(--color-surface);
     }
 
     .close-icon {

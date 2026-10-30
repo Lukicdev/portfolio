@@ -54,6 +54,25 @@ button {
     transition: color 0.3s ease-in-out;
 }
 
+.button {
+    --button-shadow-size: 4px;
+    --button-shadow-color: var(--color-low);
+
+    padding: 0.75rem 0.75rem 0.625rem;
+    background-color: var(--color-surface);
+    position: relative;
+    box-shadow:
+        0 -4px 0 0 var(--color-ink),
+        0 4px 0 0 var(--color-ink),
+        -4px 0 0 0 var(--color-ink),
+        4px 0 0 0 var(--color-ink),
+        inset calc(var(--button-shadow-size) * -1) calc(var(--button-shadow-size) * -1) 0 0 var(--button-shadow-color);
+}
+
+.button:hover {
+    --button-shadow-size: 8px;
+}
+
 .container {
     max-width: var(--size-container);
     margin: 0 auto;
@@ -74,7 +93,7 @@ button {
 :not(.astro-code) > code {
     font-family: var(--font-jersey-20), system-ui, sans-serif;
     padding: 2px 6px;
-    letter-spacing: -.5px;
+    letter-spacing: -0.5px;
     background-color: var(--color-surface);
 }
 
