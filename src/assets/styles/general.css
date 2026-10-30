@@ -49,11 +49,6 @@ ul {
     padding: 0;
 }
 
-a,
-button {
-    transition: color 0.3s ease-in-out;
-}
-
 .button {
     --button-shadow-size: 4px;
     --button-shadow-color: var(--color-low);
@@ -70,7 +65,7 @@ button {
 }
 
 .button:hover {
-    --button-shadow-size: 8px;
+    --button-shadow-size: 6px;
 }
 
 .container {
