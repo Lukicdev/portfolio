@@ -1,13 +1,8 @@
 ---
-import Arrow from '../assets/svg/arrow.svg';
 import PixelBackground from '../assets/svg/pixel-background.svg';
 import { Picture } from 'astro:assets';
+import Breadcrumb, { type Crumb } from './Breadcrumb.astro';
 import { resolveThemeImages } from '../utils/theme-image';
-
-interface Crumb {
-    name: string;
-    href: string;
-}
 
 interface TagLink {
     name: string;
@@ -87,31 +82,7 @@ const formatDate = (date: Date) => {
         )
     }
     <div class="container">
-        {
-            breadcrumb && breadcrumb.length > 0 ? (
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <Arrow width="24" height="24" />
-                    {breadcrumb.map((item, index) => (
-                        <span class="crumb">
-                            {index > 0 && (
-                                <span class="sep" aria-hidden="true">
-                                    /
-                                </span>
-                            )}
-                            <a href={item.href}>{item.name}</a>
-                        </span>
-                    ))}
-                </nav>
-            ) : (
-                isBlog && (
-                    <nav class="breadcrumb" aria-label="Breadcrumb">
-                        <a href="/blog">
-                            <Arrow width="24" height="24" /> Back to Blog
-                        </a>
-                    </nav>
-                )
-            )
-        }
+        <Breadcrumb items={breadcrumb} />
 
         <h1>{title}</h1>
         {description && <h2 class="description">{description}</h2>}
@@ -200,26 +171,6 @@ const formatDate = (date: Date) => {
         position: absolute;
         bottom: 0;
         left: 0;
-    }
-
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--spacing-050);
-    }
-
-    .breadcrumb a,
-    .crumb {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--spacing-050);
-        width: fit-content;
-        text-decoration: none;
-    }
-
-    .sep {
-        color: var(--color-text-muted);
     }
 
     .tags {
