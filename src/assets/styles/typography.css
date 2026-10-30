@@ -49,6 +49,33 @@ p {
     letter-spacing: 0.02em;
 }
 
+.post article :is(ul, ol) {
+    margin-block: var(--spacing-100);
+    padding-inline-start: calc(var(--spacing-100) + var(--spacing-050));
+    list-style: none;
+}
+
+.post article li {
+    position: relative;
+    line-height: 1.4;
+}
+
+.post article li + li {
+    margin-top: var(--spacing-050);
+}
+
+.post article li::before {
+    position: absolute;
+    top: 50%;
+    left: -16px;
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-text);
+    translate: 0 -50%;
+    rotate: 45deg;
+}
+
 a {
     color: var(--color-text);
     line-height: 1.4;
