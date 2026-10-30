@@ -3,6 +3,9 @@ title: Hello world
 description: A short example post so the blog listing has something to show.
 published: 2026-10-06
 updated: 2026-10-07
+tags:
+  - Astro
+  - Web
 ---
 
 ## Intro

@@ -1,38 +1,68 @@
 ---
 import Arrow from '../assets/svg/arrow.svg';
+import { slugifyTag, tagPath, uniqueTags } from '../utils/tags';
 
 interface Props {
     title: string;
     published: Date;
     slug: string;
+    tags?: string[];
 }
 
-const { title, published, slug }: Props = Astro.props;
+const { title, published, slug, tags: rawTags }: Props = Astro.props;
+const tags = uniqueTags(rawTags);
 ---
 
 <article class="blog-card">
-    <a href={`/blog/${slug}`} aria-label={`Read more about ${title}`}>
-        <time datetime={published.toISOString()}>
-            {
-                published.toLocaleDateString('en-GB', {
-                    month: 'numeric',
-                    year: 'numeric',
-                    day: 'numeric'
-                })
-            }
-        </time>
-        <h3 class="blog-card-title">{title}</h3>
-        <Arrow width="24" height="24" />
-    </a>
+    <time datetime={published.toISOString()}>
+        {
+            published.toLocaleDateString('en-GB', {
+                month: 'numeric',
+                year: 'numeric',
+                day: 'numeric'
+            })
+        }
+    </time>
+    <div class="blog-card-copy">
+        <h3 class="blog-card-title">
+            <a href={`/blog/${slug}`}>{title}</a>
+        </h3>
+        {
+            tags.length > 0 && (
+                <ul class="blog-card-tags" aria-label="Tags">
+                    {tags.map((tag) => (
+                        <li>
+                            {tag}
+                        </li>
+                    ))}
+                </ul>
+            )
+        }
+    </div>
+    <Arrow width="24" height="24" />
 </article>
 
 <style>
     .blog-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: var(--spacing-025);
+        align-items: center;
+        padding: var(--spacing-100) 0;
         border-top: 1px solid var(--color-border);
+
+        @media (min-width: 1080px) {
+            gap: var(--spacing-200);
+        }
     }
 
     .blog-card:last-child {
         border-bottom: 1px solid var(--color-border);
+    }
+
+    .blog-card:hover {
+        background-color: var(--color-accent-soft);
     }
 
     .blog-card .arrow {
@@ -46,26 +76,20 @@ const { title, published, slug }: Props = Astro.props;
         visibility: hidden;
     }
 
-    a {
-        display: grid;
-        grid-template-columns: repeat(9, 1fr);
-        gap: var(--spacing-025);
-        align-items: center;
-        padding: var(--spacing-100) 0;
-        text-decoration: none;
-
-        @media (min-width: 1080px) {
-            gap: var(--spacing-200);
-        }
-    }
-
-    a:hover {
-        background-color: var(--color-accent-soft);
-    }
-
-    a:hover .arrow {
+    .blog-card:hover .arrow,
+    .blog-card:focus-within .arrow {
         opacity: 1;
         visibility: visible;
+    }
+
+    .blog-card a {
+        text-decoration: none;
+    }
+
+    .blog-card-title a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
     }
 
     time {
@@ -73,17 +97,26 @@ const { title, published, slug }: Props = Astro.props;
         font-size: var(--font-size-md);
     }
 
-    .blog-card-title {
+    .blog-card-copy {
         grid-column: 3 / 9;
+    }
+
+    .blog-card-title {
         font-size: var(--font-size-2xl);
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-050);
         line-height: 1;
         margin-bottom: 0;
 
         @media (min-width: 1080px) {
             font-size: var(--font-size-3xl);
         }
+    }
+
+    .blog-card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-050) var(--spacing-100);
+        margin-top: var(--spacing-025);
+        position: relative;
+        z-index: 1;
     }
 </style>

@@ -4,6 +4,16 @@ import PixelBackground from '../assets/svg/pixel-background.svg';
 import { Picture } from 'astro:assets';
 import { resolveThemeImages } from '../utils/theme-image';
 
+interface Crumb {
+    name: string;
+    href: string;
+}
+
+interface TagLink {
+    name: string;
+    href: string;
+}
+
 interface Props {
     title: string;
     description?: string;
@@ -12,9 +22,11 @@ interface Props {
     updated?: Date;
     imageSrc?: ImageMetadata;
     imageAlt?: string;
+    breadcrumb?: Crumb[];
+    tags?: TagLink[];
 }
 
-const { title, description, isBlog = false, published, updated, imageSrc, imageAlt } = Astro.props;
+const { title, description, isBlog = false, published, updated, imageSrc, imageAlt, breadcrumb, tags } = Astro.props;
 const themeImages = imageSrc ? await resolveThemeImages(imageSrc) : undefined;
 const lightImage = themeImages?.light;
 const darkImage = themeImages?.dark;
@@ -76,12 +88,28 @@ const formatDate = (date: Date) => {
     }
     <div class="container">
         {
-            isBlog && (
+            breadcrumb && breadcrumb.length > 0 ? (
                 <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <a href="/blog">
-                        <Arrow width="24" height="24" /> Back to Blog
-                    </a>
+                    <Arrow width="24" height="24" />
+                    {breadcrumb.map((item, index) => (
+                        <span class="crumb">
+                            {index > 0 && (
+                                <span class="sep" aria-hidden="true">
+                                    /
+                                </span>
+                            )}
+                            <a href={item.href}>{item.name}</a>
+                        </span>
+                    ))}
                 </nav>
+            ) : (
+                isBlog && (
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/blog">
+                            <Arrow width="24" height="24" /> Back to Blog
+                        </a>
+                    </nav>
+                )
             )
         }
 
@@ -103,6 +131,17 @@ const formatDate = (date: Date) => {
                         </span>
                     )}
                 </div>
+            )
+        }
+        {
+            tags && tags.length > 0 && (
+                <ul class="tags" aria-label="Tags">
+                    {tags.map((tag) => (
+                        <li>
+                            <a href={tag.href}>{tag.name}</a>
+                        </li>
+                    ))}
+                </ul>
             )
         }
     </div>
@@ -163,11 +202,41 @@ const formatDate = (date: Date) => {
         left: 0;
     }
 
-    .breadcrumb a {
+    .breadcrumb {
         display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacing-050);
+    }
+
+    .breadcrumb a,
+    .crumb {
+        display: inline-flex;
         align-items: center;
         gap: var(--spacing-050);
         width: fit-content;
+        text-decoration: none;
+    }
+
+    .sep {
+        color: var(--color-text-muted);
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-050) var(--spacing-100);
+        margin-top: var(--spacing-100);
+    }
+
+    .tags a {
+        font-style: italic;
+        color: var(--color-text-muted);
+        text-decoration: none;
+    }
+
+    .tags a:hover {
+        color: var(--color-text);
     }
 
     .date {

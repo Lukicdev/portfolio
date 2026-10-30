@@ -10,7 +10,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valu
     <div class="container">
         <h2>Latest articles</h2>
         <div class="latest-articles-list">
-            {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+            {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} tags={post.data.tags} />)}
         </div>
         <a class="latest-articles-cta" href="/blog">
             View All articles

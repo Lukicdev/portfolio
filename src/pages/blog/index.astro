@@ -31,13 +31,7 @@ const pageContext: SchemaPageContext = {
                 <div class="book-rail">
                     <img class="book" src={bookIdle1.src} alt="" />
                 </div>
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
-                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} />)}
+                {posts.map((post) => <BlogCard title={post.data.title} published={post.data.published} slug={post.id} tags={post.data.tags} />)}
             </div>
         </div>
     </section>

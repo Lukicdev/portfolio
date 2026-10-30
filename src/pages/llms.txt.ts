@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import siteConfig from '../data/site-config';
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE, SITE_URL } from '../utils/schema/constants';
+import { groupPostsByTag, tagDescription, tagPath } from '../utils/tags';
 
 interface LlmsLink {
     title: string;
@@ -35,7 +36,7 @@ function renderSection(name: string, links: LlmsLink[]): string | undefined {
     return [`## ${name}`, items.join('\n')].join('\n\n');
 }
 
-export const GET: APIRoute = async ({ url }) => {
+export const GET: APIRoute = async ({ url }: { url: { protocol: string; host: string } }) => {
     const origin = import.meta.env.DEV ? `${url.protocol}//${url.host}` : SITE_URL;
     const posts = (await getCollection('blog')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 
@@ -51,6 +52,12 @@ export const GET: APIRoute = async ({ url }) => {
         description: post.data.description
     }));
 
+    const tagLinks: LlmsLink[] = groupPostsByTag(posts).map((tag) => ({
+        title: tag.name,
+        url: pageUrl(origin, tagPath(tag.slug)),
+        description: tagDescription(tag.name)
+    }));
+
     const optional: LlmsLink[] = [
         { title: 'RSS', url: pageUrl(origin, '/rss.xml') },
         { title: 'Sitemap', url: pageUrl(origin, '/sitemap-index.xml') },
@@ -64,6 +71,7 @@ export const GET: APIRoute = async ({ url }) => {
         `> ${oneLine(siteConfig.description)}`,
         renderSection('Pages', pages),
         renderSection('Posts', postLinks),
+        renderSection('Tags', tagLinks),
         renderSection('Optional', optional)
     ]
         .filter(Boolean)

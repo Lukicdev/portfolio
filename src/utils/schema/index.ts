@@ -1,5 +1,6 @@
 import siteConfig from '../../data/site-config';
-import { ABOUT_PATH, BLOG_DESCRIPTION, BLOG_ID, BLOG_PATH, SITE_URL } from './constants';
+import { slugifyTag, tagPath } from '../tags';
+import { ABOUT_PATH, BLOG_DESCRIPTION, BLOG_ID, BLOG_PATH, canonicalUrl, SITE_URL } from './constants';
 import { ids } from './ids';
 import { getCountry, getPerson } from './person-data';
 import type { SchemaEntity, SchemaPageContext, SchemaPageType } from './types';
@@ -80,8 +81,22 @@ function buildBreadcrumbItems(ctx: SchemaPageContext): BreadcrumbItem[] {
             return [home];
         case 'blogListing':
             return [home, { name: 'Blog', url: ctx.canonicalUrl, id: BLOG_ID }];
-        case 'blogPost':
-            return [home, blog, { name: ctx.title, url: ctx.canonicalUrl }];
+        case 'tag': {
+            const name = ctx.tagName ?? ctx.tags?.[0] ?? 'Tag';
+            return [home, blog, { name, url: ctx.canonicalUrl }];
+        }
+        case 'blogPost': {
+            const items: BreadcrumbItem[] = [home, blog];
+            const primaryTag = ctx.tags?.[0];
+            if (primaryTag) {
+                items.push({
+                    name: primaryTag,
+                    url: canonicalUrl(tagPath(slugifyTag(primaryTag)))
+                });
+            }
+            items.push({ name: ctx.title, url: ctx.canonicalUrl });
+            return items;
+        }
         case 'about':
         case 'page':
         default:
@@ -111,6 +126,7 @@ function webPageType(pageType: SchemaPageType): 'ProfilePage' | 'CollectionPage'
             return 'ProfilePage';
         case 'homepage':
         case 'blogListing':
+        case 'tag':
             return 'CollectionPage';
         case 'blogPost':
         case 'page':
@@ -171,6 +187,10 @@ function buildArticle(ctx: SchemaPageContext): SchemaEntity {
     if (modified) article.dateModified = modified;
     if (ctx.featureImageUrl) article.image = ref(ids.primaryImage(ctx.canonicalUrl));
     if (ctx.wordCount !== undefined) article.wordCount = ctx.wordCount;
+    if (ctx.tags?.length) {
+        article.keywords = ctx.tags.join(', ');
+        article.articleSection = ctx.tags[0];
+    }
 
     return article;
 }

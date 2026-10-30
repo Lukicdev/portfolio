@@ -3,6 +3,9 @@ title: Some Other Post
 description: Some other post description idemo Nis.
 published: 2026-02-13
 updated: 2026-03-01
+tags:
+  - Astro
+  - Notes
 ---
 
 ## Intro

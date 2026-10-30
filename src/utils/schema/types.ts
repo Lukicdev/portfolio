@@ -1,4 +1,4 @@
-export type SchemaPageType = 'blogPost' | 'homepage' | 'about' | 'blogListing' | 'page';
+export type SchemaPageType = 'blogPost' | 'homepage' | 'about' | 'blogListing' | 'tag' | 'page';
 
 export interface SchemaPageContext {
     pageType: SchemaPageType;
@@ -9,6 +9,8 @@ export interface SchemaPageContext {
     updatedDate?: Date;
     featureImageUrl?: string;
     wordCount?: number;
+    tags?: string[];
+    tagName?: string;
 }
 
 export type SchemaEntity = Record<string, unknown>;

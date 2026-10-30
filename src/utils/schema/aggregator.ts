@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { getCollection } from 'astro:content';
 import siteConfig from '../../data/site-config';
+import { groupPostsByTag, tagDescription, tagPath, uniqueTags } from '../tags';
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE, canonicalUrl } from './constants';
 import { buildSchemaGraph, deduplicateByGraphId } from './index';
 import type { SchemaEntity, SchemaPageContext } from './types';
@@ -89,7 +90,8 @@ export async function aggregateBlogPosts(): Promise<AggregatedSchema> {
             publishDate: post.data.published,
             updatedDate: post.data.updated,
             featureImageUrl: post.data.imageSrc ? canonicalUrl(post.data.imageSrc) : undefined,
-            wordCount: (post.body ?? '').split(/\s+/).length
+            wordCount: (post.body ?? '').split(/\s+/).length,
+            tags: uniqueTags(post.data.tags)
         };
 
         const graph = graphOf(buildSchemaGraph(ctx));
@@ -113,11 +115,26 @@ export async function aggregateBlogPosts(): Promise<AggregatedSchema> {
 }
 
 export async function aggregatePages(): Promise<AggregatedSchema> {
-    const allEntities = STATIC_PAGES.flatMap((ctx) => graphOf(buildSchemaGraph(ctx)));
+    const posts = await getCollection('blog');
+    const tagPages: SchemaPageContext[] = groupPostsByTag(posts).map((tag) => ({
+        pageType: 'tag',
+        canonicalUrl: canonicalUrl(tagPath(tag.slug)),
+        title: tag.name,
+        description: tagDescription(tag.name),
+        tagName: tag.name
+    }));
+    const pages = [...STATIC_PAGES, ...tagPages];
+
+    let lastModified = gitLastModified(['src/pages/index.astro', 'src/pages/about.astro', 'src/pages/blog/index.astro', 'src/pages/tag/[slug].astro']);
+    for (const post of posts) {
+        if (!uniqueTags(post.data.tags).length) continue;
+        const postDate = post.data.updated ?? post.data.published;
+        if (postDate > lastModified) lastModified = postDate;
+    }
 
     return {
-        entities: deduplicateByGraphId(allEntities),
-        lastModified: gitLastModified(['src/pages/index.astro', 'src/pages/about.astro', 'src/pages/blog/index.astro']),
-        count: STATIC_PAGES.length
+        entities: deduplicateByGraphId(pages.flatMap((ctx) => graphOf(buildSchemaGraph(ctx)))),
+        lastModified,
+        count: pages.length
     };
 }
