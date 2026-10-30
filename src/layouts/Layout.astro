@@ -103,7 +103,7 @@ const article =
         {pageContext && <SchemaGraph pageContext={pageContext} />}
     </head>
     <body>
-        <a class="skip-to-content" href="#content">Skip to content</a>
+        <a class="skip-to-content button" href="#content">Skip to content</a>
         <Header />
         <main id="content" tabindex="-1">
             <slot />
@@ -113,32 +113,21 @@ const article =
 </html>
 
 <style is:global>
-    .skip-to-content {
+    .skip-to-content.button {
         position: fixed;
         z-index: 200;
         top: var(--spacing-100);
         left: var(--spacing-100);
         transform: translateY(calc(-100% - var(--spacing-400)));
         min-width: 160px;
-        padding: 0.75rem 0.75rem 0.625rem;
+        line-height: normal;
         text-align: center;
-        background-color: var(--color-surface);
-        color: var(--color-text);
         text-decoration: none;
         white-space: nowrap;
-        box-shadow:
-            0 -4px 0 0 var(--color-ink),
-            0 4px 0 0 var(--color-ink),
-            -4px 0 0 0 var(--color-ink),
-            4px 0 0 0 var(--color-ink),
-            inset 0 4px 0 0 var(--color-high),
-            inset 0 -6px 0 0 var(--color-low);
     }
 
     .skip-to-content:focus {
         transform: translateY(0);
-        outline: 1px solid var(--color-ink);
-        outline-offset: 1px;
     }
 
     main:focus {

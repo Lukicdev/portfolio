@@ -88,31 +88,28 @@ const formatDate = (date: Date) => {
         {description && <h2 class="description">{description}</h2>}
         {
             isBlog && (
-                <div class="date">
+                <p class="date">
+                    {tags && tags.length > 0 && (
+                        <>
+                            <span class="date-label">Filed under </span>
+                            {tags.map((tag, index) => (
+                                <span>{index > 0 && ', '}<a href={tag.href}>{tag.name}</a></span>
+                            ))}
+                        </>
+                    )}
                     {published && (
-                        <span>
-                            <span class="date-label">Published on </span>
+                        <>
+                            <span class="date-label">{tags && tags.length > 0 ? ' on ' : 'Published on '}</span>
                             <time datetime={published.toISOString()}>{formatDate(published)}</time>
-                        </span>
+                        </>
                     )}
                     {updated && (
-                        <span>
+                        <>
                             <span class="date-label"> Last updated on </span>
                             <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-                        </span>
+                        </>
                     )}
-                </div>
-            )
-        }
-        {
-            tags && tags.length > 0 && (
-                <ul class="tags" aria-label="Tags">
-                    {tags.map((tag) => (
-                        <li>
-                            <a href={tag.href}>{tag.name}</a>
-                        </li>
-                    ))}
-                </ul>
+                </p>
             )
         }
     </div>
@@ -173,39 +170,19 @@ const formatDate = (date: Date) => {
         left: 0;
     }
 
-    .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--spacing-050) var(--spacing-100);
-        margin-top: var(--spacing-100);
-    }
-
-    .tags a {
-        font-style: italic;
-        color: var(--color-text-muted);
-        text-decoration: none;
-    }
-
-    .tags a:hover {
-        color: var(--color-text);
-    }
-
     .date {
-        font-size: var(--font-size-lg);
-        letter-spacing: 0.02em;
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-050);
+        margin: 0;
         font-size: var(--font-size-md);
+        letter-spacing: 0.02em;
+    }
 
-        @media (min-width: 1080px) {
-            flex-direction: row;
-        }
+    .date a {
+        text-decoration: none;
+        color: var(--color-text-muted);
     }
 
     .date-label {
         font-style: italic;
-        color: var(--color-text-muted);
     }
 
     h1 {
