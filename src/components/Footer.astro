@@ -21,6 +21,9 @@ const socials = siteConfig.socials;
                             </li>
                         ))
                     }
+                    <li>
+                        <a target="_blank" rel="noopener noreferrer" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+                    </li>
                 </ul>
             </nav>
             <div class="socials">
@@ -35,6 +38,16 @@ const socials = siteConfig.socials;
                             </li>
                         ))
                     }
+                </ul>
+            </div>
+            <div class="mail">
+                <h2 class="footer-navigation-title">Get in touch</h2>
+                <ul>
+                    <li>
+                        <a target="_blank" rel="noopener noreferrer" href={`mailto:${siteConfig.email}`} aria-label="Email">
+                            {siteConfig.email}
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -52,7 +65,7 @@ const socials = siteConfig.socials;
                 &copy; {new Date().getFullYear()}
                 &nbsp;{siteConfig.author}. All rights reserved.
             </p>
-            <button type="button" class="back-to-top">Back to top <Arrow width="16" height="16" /></button>
+            <button type="button" class="back-to-top">Back to top <Arrow width="24" height="24" /></button>
         </div>
     </div>
     <PixelBackground width="100%" height="48" />
@@ -80,6 +93,7 @@ const socials = siteConfig.socials;
         padding-bottom: var(--spacing-100);
         flex-direction: column;
         background-color: var(--color-surface);
+        height: 100vh;
         position: relative;
     }
 
@@ -104,22 +118,34 @@ const socials = siteConfig.socials;
 
         @media (min-width: 1024px) {
             margin-bottom: 0;
-            grid-column: 1 / 3;
+            grid-column: 1 / 4;
         }
     }
 
     .socials {
         grid-column: 1 / 10;
+        margin-bottom: var(--spacing-200);
 
         @media (min-width: 1024px) {
-            grid-column: 3 / 5;
+            margin-bottom: 0;
+            grid-column: 4 / 7;
+        }
+    }
+
+    .mail {
+        grid-column: 1 / 10;
+
+        @media (min-width: 1024px) {
+            grid-column: 7 / 10;
         }
     }
 
     .socials,
+    .mail,
     .footer-navigation {
         padding-left: var(--spacing-050);
         border-left: 1px solid var(--color-border);
+        height: fit-content;
     }
 
     .socials ul {
@@ -142,7 +168,7 @@ const socials = siteConfig.socials;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: var(--font-size-sm);
+        font-size: var(--font-size-md);
     }
 
     .back-to-top {

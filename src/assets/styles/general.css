@@ -65,7 +65,7 @@ ul {
 }
 
 .button:hover {
-    --button-shadow-size: 6px;
+    --button-shadow-size: 8px;
 }
 
 .container {

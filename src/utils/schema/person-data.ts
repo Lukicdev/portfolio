@@ -25,8 +25,8 @@ export function getPerson(): SchemaEntity {
             }
         },
         url: aboutUrl,
-        email: 'mailto:bojanitlukic@gmail.com',
-        knowsAbout: ['PHP, Laravel, WordPress, Astro, Typescript, React, Python, FastAPI'],
+        email: siteConfig.email,
+        knowsAbout: ['PHP, Laravel, WordPress, Astro, Typescript, React, Python, FastAPI, Go, SQL'],
         sameAs: [aboutUrl, ...siteConfig.socials.map((social) => social.url).filter((url) => url.startsWith('http'))]
     };
 }
