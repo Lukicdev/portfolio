@@ -4,6 +4,9 @@ import Hero from '../components/Hero.astro';
 import heroImage from '../assets/img/hero-dark.png';
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, canonicalUrl } from '../utils/schema/constants';
 import type { SchemaPageContext } from '../utils/schema';
+import { Picture } from 'astro:assets';
+import aboutImage from '../assets/img/bojan-lukic.jpg';
+import ExternalIcon from '../assets/svg/external.svg';
 
 const pageContext: SchemaPageContext = {
     pageType: 'about',
@@ -15,9 +18,46 @@ const pageContext: SchemaPageContext = {
 
 <Layout title={ABOUT_TITLE} description={ABOUT_DESCRIPTION} pageContext={pageContext}>
     <Hero title="Hi! I'm Bojan." description={ABOUT_DESCRIPTION} imageSrc={heroImage} imageAlt="Hero image" />
-    <section class="container">
-        <div class="about">
-            <p>Testing</p>
+    <section class="about">
+        <div class="container">
+            <h2>This is me.</h2>
+
+            <div class="content-wrapper">
+                <div class="image-container">
+                    <Picture
+                        src={aboutImage}
+                        alt="Bojan Lukic, sitting in a chair"
+                        class="pixel-corners"
+                        width={500}
+                        height={500}
+                        formats={['avif', 'webp']}
+                        fetchpriority="high"
+                        loading="eager"
+                        layout="constrained"
+                    />
+                </div>
+
+                <div class="content">
+                    <p>
+                        I'm a software and product engineer based in Novi Sad, Serbia. I was first introduced to programming in 2015, while studying to be a
+                        &nbsp;<a href="https://en.wikipedia.org/wiki/Geodesy" target="_blank" rel="noopener noreferrer">geodetic engineer <ExternalIcon /></a>
+                        &nbsp;at the University of Novi Sad. I instantly fell in love with it, bought my first books on PHP and JavaScript, and soon after landed
+                        my first job as a web developer.
+                    </p>
+
+                    <p>
+                        Most of my clients are startups, small businesses and fellow studios. Sometimes I take a project from the first call through to launch;
+                        sometimes I'm the developer who brings someone else's designs to life. Day to day, that means custom Shopify themes, Webflow sites,
+                        Next.js builds on Payload CMS and React Native apps for iOS and Android.
+                    </p>
+
+                    <p>
+                        I'm happiest where design and code overlap: working out how something should move and feel, then building it properly. Motion should
+                        help people find their way, not get in it. I test on real devices, fuss over the small interactions, and hand over sites a team can run
+                        without needing me every time a headline changes.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 </Layout>
@@ -29,5 +69,64 @@ const pageContext: SchemaPageContext = {
         @media (min-width: 1080px) {
             padding: var(--spacing-800) 0;
         }
+    }
+
+    .content-wrapper {
+        display: flex;
+        flex-direction: row;
+        gap: var(--spacing-400);
+    }
+
+    .content,
+    .image-container {
+        flex: 1;
+    }
+
+    img {
+        object-fit: cover;
+        object-position: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .pixel-corners {
+        clip-path: polygon(
+            0px calc(100% - 20px),
+            4px calc(100% - 20px),
+            4px calc(100% - 12px),
+            8px calc(100% - 12px),
+            8px calc(100% - 8px),
+            12px calc(100% - 8px),
+            12px calc(100% - 4px),
+            20px calc(100% - 4px),
+            20px 100%,
+            calc(100% - 20px) 100%,
+            calc(100% - 20px) calc(100% - 4px),
+            calc(100% - 12px) calc(100% - 4px),
+            calc(100% - 12px) calc(100% - 8px),
+            calc(100% - 8px) calc(100% - 8px),
+            calc(100% - 8px) calc(100% - 12px),
+            calc(100% - 4px) calc(100% - 12px),
+            calc(100% - 4px) calc(100% - 20px),
+            100% calc(100% - 20px),
+            100% 20px,
+            calc(100% - 4px) 20px,
+            calc(100% - 4px) 12px,
+            calc(100% - 8px) 12px,
+            calc(100% - 8px) 8px,
+            calc(100% - 12px) 8px,
+            calc(100% - 12px) 4px,
+            calc(100% - 20px) 4px,
+            calc(100% - 20px) 0px,
+            20px 0px,
+            20px 4px,
+            12px 4px,
+            12px 8px,
+            8px 8px,
+            8px 12px,
+            4px 12px,
+            4px 20px,
+            0px 20px
+        );
     }
 </style>

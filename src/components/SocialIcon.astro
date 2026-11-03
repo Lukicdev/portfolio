@@ -1,0 +1,24 @@
+---
+import Twitter from '../assets/svg/twitter.svg';
+import Github from '../assets/svg/github.svg';
+import Linkedin from '../assets/svg/linkedin.svg';
+import type { SocialIconName } from '../data/site-config';
+
+interface Props {
+    width?: string;
+    height?: string;
+    icon: SocialIconName;
+}
+
+const { width = '24', height = '24', icon } = Astro.props;
+
+const icons = {
+    twitter: Twitter,
+    github: Github,
+    linkedin: Linkedin
+} satisfies Record<SocialIconName, typeof Twitter>;
+
+const Icon = icons[icon];
+---
+
+<Icon class="social-icon" width={width} height={height} />

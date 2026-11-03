@@ -1,8 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import PixelBackground from '../assets/svg/pixel-background.svg';
-import siteConfig from '../data/site-config';
+import siteConfig, { type SocialIconName } from '../data/site-config';
 import Arrow from '../assets/svg/arrow.svg';
+import SocialIcon from './SocialIcon.astro';
+import MailIcon from '../assets/svg/mail.svg';
 
 const navItems = siteConfig.navItems;
 const socials = siteConfig.socials;
@@ -30,9 +32,10 @@ const socials = siteConfig.socials;
                 <h2 class="footer-navigation-title">Socials</h2>
                 <ul>
                     {
-                        socials.map((social: { text: string; url: string }) => (
+                        socials.map((social: { text: string; url: string; icon: SocialIconName }) => (
                             <li>
                                 <a target="_blank" rel="noopener noreferrer" href={social.url} aria-label={social.text}>
+                                    <SocialIcon icon={social.icon} width="24" height="24" />
                                     {social.text}
                                 </a>
                             </li>
@@ -45,6 +48,7 @@ const socials = siteConfig.socials;
                 <ul>
                     <li>
                         <a target="_blank" rel="noopener noreferrer" href={`mailto:${siteConfig.email}`} aria-label="Email">
+                            <MailIcon width="24" height="24" />
                             {siteConfig.email}
                         </a>
                     </li>
