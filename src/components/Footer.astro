@@ -5,6 +5,7 @@ import siteConfig, { type SocialIconName } from '../data/site-config';
 import Arrow from '../assets/svg/arrow.svg';
 import SocialIcon from './SocialIcon.astro';
 import MailIcon from '../assets/svg/mail.svg';
+import RssIcon from '../assets/svg/rss.svg';
 
 const navItems = siteConfig.navItems;
 const socials = siteConfig.socials;
@@ -23,9 +24,6 @@ const socials = siteConfig.socials;
                             </li>
                         ))
                     }
-                    <li>
-                        <a target="_blank" rel="noopener noreferrer" href="/rss.xml" aria-label="RSS Feed">RSS</a>
-                    </li>
                 </ul>
             </nav>
             <div class="socials">
@@ -50,6 +48,12 @@ const socials = siteConfig.socials;
                         <a target="_blank" rel="noopener noreferrer" href={`mailto:${siteConfig.email}`} aria-label="Email">
                             <MailIcon width="24" height="24" />
                             {siteConfig.email}
+                        </a>
+                    </li>
+                    <li>
+                        <a target="_blank" rel="noopener noreferrer" href="/rss.xml" aria-label="RSS Feed">
+                            <RssIcon width="24" height="24" />
+                            RSS
                         </a>
                     </li>
                 </ul>
