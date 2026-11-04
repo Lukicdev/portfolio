@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BlogCard from './BlogCard.astro';
-import bookIdle1 from '../../public/book-idle1.png';
+import BookSpriteSheet from '../../public/book-sprite.png';
 import Arrow from '../assets/svg/arrow.svg';
 
 interface Props {
@@ -26,7 +26,7 @@ const { posts, title, showBook, showCta }: Props = Astro.props;
             {
                 showBook && (
                     <div class="book-rail">
-                        <img class="book" src={bookIdle1.src} alt="" />
+                        <div class="book" style={`--book-sprite: url('${BookSpriteSheet.src}')`} aria-hidden="true" />
                     </div>
                 )
             }
@@ -42,6 +42,61 @@ const { posts, title, showBook, showCta }: Props = Astro.props;
         }
     </div>
 </section>
+
+<script>
+    const frames = 5;
+    const frameDuration = 100;
+
+    for (const container of document.querySelectorAll<HTMLElement>('.book-container')) {
+        const book = container.querySelector<HTMLElement>('.book');
+        if (!book) continue;
+
+        let frame = 0;
+        let target = 0;
+        let timeout = 0;
+
+        function paint() {
+            book!.style.backgroundPositionX = `${(frame / (frames - 1)) * 100}%`;
+        }
+
+        function step() {
+            timeout = 0;
+            if (frame === target) return;
+            frame += frame < target ? 1 : -1;
+            paint();
+            if (frame !== target) timeout = window.setTimeout(step, frameDuration);
+        }
+
+        function playTo(next: number) {
+            target = next;
+            if (!timeout) step();
+        }
+
+        function cardFrom(node: EventTarget | null) {
+            return node instanceof Element ? node.closest('.blog-card') : null;
+        }
+
+        container.addEventListener('pointerover', (event) => {
+            if (cardFrom(event.target)) playTo(frames - 1);
+        });
+
+        container.addEventListener('pointerout', (event) => {
+            if (cardFrom(event.relatedTarget)) return;
+            if (container.querySelector('.blog-card:focus-within')) return;
+            playTo(0);
+        });
+
+        container.addEventListener('focusin', (event) => {
+            if (cardFrom(event.target)) playTo(frames - 1);
+        });
+
+        container.addEventListener('focusout', (event) => {
+            if (cardFrom(event.relatedTarget)) return;
+            if (container.querySelector('.blog-card:hover')) return;
+            playTo(0);
+        });
+    }
+</script>
 
 <style>
     .blog-list {
@@ -113,11 +168,22 @@ const { posts, title, showBook, showCta }: Props = Astro.props;
     }
 
     .book {
-        width: 20rem;
-        animation: book-idle 1s linear infinite alternate;
+        --book-frame-width: 48;
+        --book-frames: 5;
+        width: calc(var(--book-frame-width) * 1px * 5);
+        aspect-ratio: 48 / 48;
+        background-image: var(--book-sprite);
+        background-repeat: no-repeat;
+        background-position: 0 0;
+        background-size: calc(var(--book-frames) * 100%) 100%;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        animation: book-open 1s linear infinite alternate;
+        position: sticky;
+        top: 5rem;
     }
 
-    @keyframes book-idle {
+    @keyframes book-open {
         from {
             transform: translateY(0);
         }
