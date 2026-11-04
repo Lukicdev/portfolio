@@ -176,18 +176,7 @@ const { posts, title, showBook, showCta }: Props = Astro.props;
         background-position: 0 0;
         background-size: calc(var(--book-frames) * 100%) 100%;
         image-rendering: pixelated;
-        image-rendering: crisp-edges;
-        animation: book-open 1s linear infinite alternate;
         position: sticky;
         top: 5rem;
-    }
-
-    @keyframes book-open {
-        from {
-            transform: translateY(0);
-        }
-        to {
-            transform: translateY(-1rem);
-        }
     }
 </style>
