@@ -32,7 +32,7 @@ const socials = siteConfig.socials;
                     {
                         socials.map((social: { text: string; url: string; icon: SocialIconName }) => (
                             <li>
-                                <a target="_blank" rel="noopener noreferrer" href={social.url} aria-label={social.text}>
+                                <a target="_blank" rel="noopener noreferrer" href={social.url} aria-label={social.text} rel="me">
                                     <SocialIcon icon={social.icon} width="24" height="24" />
                                     {social.text}
                                 </a>
