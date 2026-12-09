@@ -1,11 +1,373 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import Wizard from '../components/Wizard.astro';
+import PixelBackground from '../assets/svg/pixel-background.svg';
+
+const choices = [
+    { href: '/', label: 'Return home' },
+    { href: '/blog', label: 'Read the scrolls' },
+    { href: '/about', label: 'Meet the author' }
+];
 ---
 
 <Layout title="Page not found" description="Page not found." noindex>
-    <Hero title="404" description="Page not found." />
-    <section class="container">
-        <p>Testing</p>
+    <section class="lost">
+        <div class="container scene">
+            <h1>404 <span class="subtitle">Page not found</span></h1>
+
+            <div class="lost-wizard">
+                <Wizard />
+            </div>
+
+            <div class="dialog" data-dialog>
+                <span class="nameplate">The Wizard</span>
+
+                <div class="lines">
+                    <p data-line>Are you lost, traveler?</p>
+                    <p data-line>
+                        The path <code data-path>you seek</code> leads nowhere. Not even my oldest scrolls speak of it.
+                    </p>
+                    <p data-line>Perhaps you were looking for one of these?</p>
+                </div>
+
+                <ul class="choices" data-choices>
+                    {
+                        choices.map((choice) => (
+                            <li>
+                                <a href={choice.href}>{choice.label}</a>
+                            </li>
+                        ))
+                    }
+                </ul>
+
+                <span class="skip" aria-hidden="true">▼</span>
+            </div>
+        </div>
+        <PixelBackground width="100%" height="48" />
     </section>
 </Layout>
+
+<script>
+    const dialog = document.querySelector<HTMLElement>('[data-dialog]');
+    const pathSlot = dialog?.querySelector<HTMLElement>('[data-path]');
+
+    if (pathSlot) {
+        const path = decodeURIComponent(window.location.pathname);
+        pathSlot.textContent = path.length > 40 ? `${path.slice(0, 39)}…` : path;
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (dialog && !reducedMotion) {
+        const lines = [...dialog.querySelectorAll<HTMLElement>('[data-line]')];
+        const charDelay = 28;
+        const lineDelay = 350;
+
+        // Wrap every character in a span so the full text stays in the DOM for screen readers and layout,
+        // and the typewriter only toggles visibility.
+        const chars: HTMLElement[][] = lines.map((line) => {
+            const spans: HTMLElement[] = [];
+            const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+            const textNodes: Text[] = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
+
+            for (const node of textNodes) {
+                const fragment = document.createDocumentFragment();
+                for (const char of node.data) {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = char;
+                    fragment.append(span);
+                    spans.push(span);
+                }
+                node.replaceWith(fragment);
+            }
+            return spans;
+        });
+
+        dialog.classList.add('is-typing');
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        let timeout = 0;
+
+        const finish = () => {
+            window.clearTimeout(timeout);
+            for (const spans of chars) for (const span of spans) span.classList.add('is-shown');
+            dialog.classList.remove('is-typing');
+            dialog.classList.add('is-done');
+            document.removeEventListener('keydown', onKey);
+        };
+
+        const tick = () => {
+            const spans = chars[lineIndex];
+            if (!spans) return finish();
+
+            if (charIndex < spans.length) {
+                spans[charIndex++].classList.add('is-shown');
+                timeout = window.setTimeout(tick, charDelay);
+            } else {
+                lineIndex++;
+                charIndex = 0;
+                timeout = window.setTimeout(tick, lineDelay);
+            }
+        };
+
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape' || event.key === 'Tab') finish();
+        };
+
+        dialog.addEventListener('click', finish, { once: true });
+        document.addEventListener('keydown', onKey);
+        timeout = window.setTimeout(tick, 400);
+    }
+</script>
+
+<style>
+    .lost {
+        background-color: var(--color-surface);
+        position: relative;
+        padding-top: var(--spacing-400);
+        padding-bottom: var(--spacing-600);
+
+        @media (min-width: 1080px) {
+            padding-top: var(--spacing-600);
+            padding-bottom: var(--spacing-800);
+        }
+    }
+
+    .lost .pixel-background {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .scene {
+        display: grid;
+        grid-template-areas: 'title' 'wizard' 'dialog';
+        justify-items: center;
+        row-gap: var(--spacing-200);
+
+        @media (min-width: 768px) {
+            grid-template-areas: 'wizard title' 'wizard dialog';
+            grid-template-columns: auto minmax(0, 36rem);
+            grid-template-rows: auto 1fr;
+            justify-content: center;
+            justify-items: stretch;
+            column-gap: var(--spacing-400);
+        }
+    }
+
+    h1 {
+        grid-area: title;
+        line-height: 1;
+        text-align: center;
+
+        @media (min-width: 768px) {
+            text-align: left;
+        }
+    }
+
+    .lost-wizard {
+        grid-area: wizard;
+        width: 168px;
+
+        @media (min-width: 768px) {
+            width: 260px;
+            align-self: end;
+        }
+
+        @media (min-width: 1080px) {
+            width: 320px;
+        }
+    }
+
+    .subtitle {
+        display: block;
+        font-size: var(--font-size-xl);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+    }
+
+    /* RPG-style dialogue box, using the same pixel border as .button */
+    .dialog {
+        grid-area: dialog;
+        width: 100%;
+        max-width: 36rem;
+        align-self: start;
+        position: relative;
+        padding: var(--spacing-200) var(--spacing-200) var(--spacing-100);
+        background-color: var(--color-bg);
+        box-shadow:
+            0 -4px 0 0 var(--color-ink),
+            0 4px 0 0 var(--color-ink),
+            -4px 0 0 0 var(--color-ink),
+            4px 0 0 0 var(--color-ink),
+            inset -4px -4px 0 0 var(--color-low);
+        margin-top: var(--spacing-200);
+    }
+
+    /* Speech tail: points up at the wizard on mobile, left towards him on wider screens */
+    .dialog::before {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 16px;
+        left: 50%;
+        top: -20px;
+        translate: -50% 0;
+        background-color: var(--color-ink);
+        clip-path: polygon(40% 0, 60% 0, 60% 25%, 80% 25%, 80% 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, 20% 50%, 20% 25%, 40% 25%);
+
+        @media (min-width: 768px) {
+            width: 16px;
+            height: 20px;
+            left: -20px;
+            top: 45%;
+            translate: 0 0;
+            clip-path: polygon(0 40%, 25% 40%, 25% 20%, 50% 20%, 50% 0, 100% 0, 100% 100%, 50% 100%, 50% 80%, 25% 80%, 25% 60%, 0 60%);
+        }
+    }
+
+    .nameplate {
+        position: absolute;
+        top: -18px;
+        left: var(--spacing-200);
+        padding: 2px var(--spacing-050) 0;
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        font-size: var(--font-size-md);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow:
+            0 -4px 0 0 var(--color-ink),
+            0 4px 0 0 var(--color-ink),
+            -4px 0 0 0 var(--color-ink),
+            4px 0 0 0 var(--color-ink);
+    }
+
+    .lines p:first-child {
+        margin-top: 0;
+    }
+
+    .lines p {
+        font-size: var(--font-size-xl);
+    }
+
+    .choices {
+        margin: var(--spacing-200) 0 var(--spacing-050);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-050);
+    }
+
+    .choices a {
+        position: relative;
+        display: inline-block;
+        padding-left: var(--spacing-200);
+        font-size: var(--font-size-xl);
+        text-decoration: none;
+    }
+
+    .choices a::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 50%;
+        width: 10px;
+        height: 14px;
+        translate: 0 -55%;
+        background-color: currentColor;
+        clip-path: polygon(
+            0 0,
+            40% 0,
+            40% 14.3%,
+            60% 14.3%,
+            60% 28.6%,
+            80% 28.6%,
+            80% 42.9%,
+            100% 42.9%,
+            100% 57.1%,
+            80% 57.1%,
+            80% 71.4%,
+            60% 71.4%,
+            60% 85.7%,
+            40% 85.7%,
+            40% 100%,
+            0 100%
+        );
+        opacity: 0;
+    }
+
+    .choices li:first-child a::before,
+    .choices a:is(:hover, :focus-visible)::before {
+        opacity: 1;
+    }
+
+    .choices:has(a:is(:hover, :focus-visible)) li:first-child a:not(:hover, :focus-visible)::before {
+        opacity: 0;
+    }
+
+    .choices a:is(:hover, :focus-visible) {
+        color: var(--color-accent);
+        outline: none;
+    }
+
+    .skip {
+        position: absolute;
+        right: var(--spacing-100);
+        bottom: var(--spacing-050);
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+        visibility: hidden;
+    }
+
+    /* Typewriter states (only applied when JS runs and motion is allowed) */
+    .dialog.is-typing :global(.char) {
+        visibility: hidden;
+    }
+
+    .dialog.is-typing :global(.char.is-shown) {
+        visibility: visible;
+    }
+
+    .dialog.is-typing {
+        cursor: pointer;
+    }
+
+    .dialog.is-typing .choices {
+        visibility: hidden;
+    }
+
+    .dialog.is-typing .skip {
+        visibility: visible;
+        animation: skip-blink 0.8s steps(1) infinite;
+    }
+
+    .dialog.is-done .choices {
+        animation: choices-in 0.3s steps(3);
+    }
+
+    .dialog.is-done .choices li:first-child a::before {
+        animation: cursor-blink 1s steps(1) infinite;
+    }
+
+    @keyframes skip-blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes cursor-blink {
+        50% {
+            translate: 3px -55%;
+        }
+    }
+
+    @keyframes choices-in {
+        from {
+            opacity: 0;
+        }
+    }
+</style>
