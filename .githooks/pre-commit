@@ -1,0 +1,84 @@
+#!/bin/sh
+# Keeps blog post dates current, so they never have to be typed by hand:
+#   - new post without `published`   -> published: today
+#   - edited post                    -> updated: today
+# Dates you set yourself in the same commit are left alone, and `updated` is
+# not added on the day a post is published. Skip with `git commit --no-verify`.
+set -e
+
+# A merge brings in edits that were already dated on their own branch.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then exit 0; fi
+git rev-parse -q --verify HEAD >/dev/null || exit 0
+
+today=$(date +%Y-%m-%d)
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+# field NAME: print a frontmatter value from stdin
+field() {
+    awk -v key="$1:" '
+        /^---[ \t\r]*$/ { if (++fence == 2) exit; next }
+        fence == 1 && index($0, key) == 1 {
+            value = substr($0, length(key) + 1)
+            gsub(/[ \t\r"\047]/, "", value)
+            print value
+            exit
+        }'
+}
+
+# set_field NAME VALUE: replace a frontmatter field on stdin, or append it
+set_field() {
+    awk -v key="$1:" -v value="$2" '
+        /^---[ \t\r]*$/ {
+            if (++fence == 2 && !done) print key " " value
+        }
+        fence == 1 && !done && index($0, key) == 1 {
+            print key " " value
+            done = 1
+            next
+        }
+        { print }'
+}
+
+# stamp FILE NAME: write today into both the staged and the working copy, so
+# partially staged posts stay partially staged
+stamp() {
+    mode=$(git ls-files -s -- "$1" | cut -d' ' -f1)
+    git show ":$1" | set_field "$2" "$today" >"$tmp"
+    blob=$(git hash-object -w "$tmp" --no-filters)
+    git update-index --cacheinfo "$mode,$blob,$1"
+    # `git commit <file>` commits from a temporary index and then restores the
+    # real one, which has to get the date too.
+    case "$GIT_INDEX_FILE" in
+        *next-index-*)
+            GIT_INDEX_FILE=$(git rev-parse --git-path index.lock) \
+                git update-index --cacheinfo "$mode,$blob,$1" ;;
+    esac
+
+    if [ -f "$1" ]; then
+        set_field "$2" "$today" <"$1" >"$tmp"
+        cat "$tmp" >"$1"
+    fi
+    echo "$1: $2 $today"
+}
+
+git -c core.quotePath=false diff --cached --name-only --no-renames --diff-filter=AM -- 'src/content/blog/*.md' |
+while IFS= read -r file; do
+    published=$(git show ":$file" | field published)
+    if [ -z "$published" ]; then
+        stamp "$file" published
+        published=$today
+    fi
+
+    # New post: nothing to mark as updated.
+    git cat-file -e "HEAD:$file" 2>/dev/null || continue
+
+    # Published today, or scheduled for later.
+    if [ "$(printf '%s\n' "$published" "$today" | sort | tail -n 1)" = "$published" ]; then continue; fi
+
+    before=$(git show "HEAD:$file" | field updated)
+    after=$(git show ":$file" | field updated)
+    if [ "$before" = "$after" ] && [ "$after" != "$today" ]; then
+        stamp "$file" updated
+    fi
+done
