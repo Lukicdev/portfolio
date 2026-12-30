@@ -7,7 +7,8 @@ const blog = defineCollection({
     schema: z.object({
         title: z.string(),
         description: z.string(),
-        published: z.coerce.date(),
+        // Filled in by .githooks/pre-commit. Drafts preview as today; a build still requires it.
+        published: import.meta.env.DEV ? z.coerce.date().default(() => new Date()) : z.coerce.date(),
         updated: z.coerce.date().optional(),
         imageSrc: z.string().optional(),
         imageAlt: z.string().optional(),
